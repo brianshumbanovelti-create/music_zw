@@ -128,7 +128,7 @@ def rows(order, older, songs, extra):
     for n, i in enumerate(order, 1):
         every = older + [order]
         out.append({**songs.get(i, {"title": i, "artist": "", "url": "", "status": "not_found"}),
-                    "pos": n,
+                    "id": i, "pos": n,
                     "move": previous.index(i) + 1 - n if i in previous else None,
                     "new": bool(previous) and i not in previous,
                     "count": sum(i in c for c in every),
@@ -148,15 +148,45 @@ def spotify_chart(ids, songs, marks, total, per):
         "total": total.get(i)})
     why = {"check": "check", "not_found": "n/a"}
     rest = [{**songs.get(i, {"title": i, "artist": "", "url": "", "status": "not_found"}),
-             "pos": None, "note": why.get(songs.get(i, {}).get("status", "not_found"), ""),
+             "id": i, "pos": None, "note": why.get(songs.get(i, {}).get("status", "not_found"), ""),
              "total": total.get(i)} for i in ids if i not in today]
     return ranked + rest
 
+def story(i, song, sp, yt, readings, year):
+    """Plain sentences about one song since 1 January of `year`.
+    sp and yt map a date to that day's chart (list of ids)."""
+    since = f"1 January {year}"
+    name = song.get("title", i)
+    out = []
+    if song.get("released"):
+        out.append(f"{name} by {song.get('artist', '')} was released on {day(song['released'])}.")
+    for label, charts in (("Spotify daily chart", sp), ("YouTube trending list", yt)):
+        on = [(d, c.index(i) + 1) for d, c in sorted(charts.items()) if i in c]
+        if not on:
+            out.append(f"It has not appeared on the {label} since {since}.")
+            continue
+        best = min(p for _, p in on)
+        best_day = next(d for d, p in on if p == best)
+        out.append(f"It entered the {label} at number {on[0][1]} on {day(on[0][0])}.")
+        out.append(f"Its highest position there is number {best}, first reached on {day(best_day)}. "
+                   f"Days on it: {len(on)}." + (f" Days at number 1: {sum(p == 1 for _, p in on)}." if best == 1 else ""))
+        latest = max(charts)
+        out.append(f"Latest position: number {on[-1][1]}." if on[-1][0] == latest
+                   else f"It was last there on {day(on[-1][0])}.")
+    if readings:
+        first, last = readings[0], readings[-1]
+        gained = int(last["plays"]) - int(first["plays"])
+        if len(readings) > 1:
+            out.append(f"Spotify plays gained since {day(first['time'][:10])}: {gained:,}.")
+        out.append(f"Total Spotify plays: {int(last['plays']):,}.")
+    return out
+
 def build(ids, songs):
-    days, total, lists = {}, {}, {}
+    days, total, lists, every = {}, {}, {}, []
     with open("data/plays.csv") as f:
         for r in csv.DictReader(f):
             total[r["video_id"]] = int(r["plays"])          # latest lifetime count
+            every.append(r)
             if r["time"][:10] >= START:
                 days.setdefault(r["time"][:10], {})[r["video_id"]] = r   # last reading of the day wins
     with open("data/youtube.csv") as f:
@@ -198,7 +228,22 @@ def build(ids, songs):
         "weekly": {"label": week_label(max(by_week)) if by_week else "First weekly chart: " + first_week,
                    "rows": rows(orders[-1], orders[:-1], songs, lambda i: {}) if orders else []}}
 
-    chart = {"updated": f"{day(now.date())}, {now:%H:%M}", "spotify": spotify, "youtube": youtube}
+    # History of each song on the page, since 1 January of the current year
+    year = max(now.year, int(START[:4]))
+    since = f"{year}-01-01"
+    sp_days = {}
+    for a, b in zip(dates, dates[1:]):
+        if b >= since:
+            g = gains(days[a], days[b])
+            sp_days[b] = sorted(g, key=g.get, reverse=True)
+    yt_days = {d: c for d, c in lists.items() if d >= since and d >= START}
+    shown = {r["id"] for src in (spotify, youtube) for view in src.values() for r in view["rows"]}
+    stories = {i: story(i, songs.get(i, {}), sp_days, yt_days,
+                        [r for r in every if r["video_id"] == i and r["time"][:10] >= since], year)
+               for i in shown}
+
+    chart = {"updated": f"{day(now.date())}, {now:%H:%M}", "spotify": spotify, "youtube": youtube,
+             "stories": stories}
     with open("data/chart.json", "w") as f:
         json.dump(chart, f, indent=1, ensure_ascii=False)
 
