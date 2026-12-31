@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zim Charts</title>
+<style>
+:root{color-scheme:light;--bg:#f5f4fb;--card:#fff;--ink:#1d1833;--soft:#635e7a;--line:#e2dff0;--jac:#5a3cc0;--up:#137a45;--down:#b3362c}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14111f;--card:#1d192c;--ink:#f0eefa;--soft:#a9a3c2;--line:#322c48;--jac:#a993ff;--up:#5fd394;--down:#ff8d80}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;padding:16px;max-width:900px;margin:auto}
+h1,h2,.rank{font-family:"Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+h1{font-size:2.4rem;color:var(--jac)}
+.note,.sub,footer{color:var(--soft);font-size:.85rem}
+main{display:grid;gap:14px;margin:16px 0}
+@media (min-width:760px){main{grid-template-columns:1fr 1fr;align-items:start}}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+ol{list-style:none;padding:0}
+li{display:grid;grid-template-columns:30px 40px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.rank{font-size:1.3rem;font-weight:700;text-align:right}
+.mv{font-size:.75rem;color:var(--soft)}.up{color:var(--up)}.down{color:var(--down)}
+a{color:inherit;text-decoration:none;font-weight:600}
+.song span{display:block;color:var(--soft);font-size:.82rem}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+</style>
+</head>
+<body>
+<h1>Zim Charts</h1>
+<p class="sub" id="when">Loading</p>
+<main>
+<section><h2>Spotify movers</h2><p class="note">YouTube's Zimbabwe trending songs, ranked by worldwide Spotify plays gained per 24 hours.</p><ol id="sp"></ol></section>
+<section><h2>YouTube trending</h2><p class="note">Order of the trending playlist.</p><ol id="yt"></ol></section>
+</main>
+<footer>Unofficial hobby project. Not affiliated with Spotify or YouTube.</footer>
+<script>
+function row(rank,mark,cls,s,num){
+  const li=document.createElement('li');
+  const el=(c,t)=>{const e=document.createElement('span');e.className=c;e.textContent=t;li.appendChild(e);return e};
+  el('rank',rank);el('mv '+cls,mark);
+  const song=el('song','');
+  const name=document.createElement(s.url&&s.status==='ok'?'a':'b');
+  name.textContent=s.title;if(name.tagName==='A')name.href=s.url;
+  const by=document.createElement('span');by.textContent=s.artist;
+  song.append(name,by);el('num',num);
+  return li;
+}
+fetch('data/chart.json?'+Date.now()).then(r=>r.json()).then(c=>{
+  document.getElementById('when').textContent='Updated '+c.updated+' (Harare)';
+  const sp=document.getElementById('sp'),yt=document.getElementById('yt');
+  c.spotify.forEach(s=>{
+    const d=s.was?s.was-s.rank:0;
+    const mark=s.new?'New':!s.was?'':d>0?'▲ '+d:d<0?'▼ '+-d:'=';
+    sp.appendChild(row(s.rank,mark,d>0?'up':d<0?'down':'',s,(s.gain>=0?'+':'')+s.gain.toLocaleString('en-GB')));
+  });
+  const why={check:'Needs check',not_found:'Not on Spotify',ok:'Waiting'};
+  c.unranked.forEach(s=>sp.appendChild(row('','','',s,why[s.status])));
+  c.youtube.forEach(s=>yt.appendChild(row(s.youtube,'','',s,'')));
+}).catch(()=>{document.getElementById('when').textContent='No chart yet. Run the workflow first.'});
+</script>
+</body>
+</html>
