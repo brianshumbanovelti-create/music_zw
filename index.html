@@ -3,59 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zim Charts</title>
+<title>music_zw tracker</title>
 <style>
-:root{color-scheme:light;--bg:#f5f4fb;--card:#fff;--ink:#1d1833;--soft:#635e7a;--line:#e2dff0;--jac:#5a3cc0;--up:#137a45;--down:#b3362c}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14111f;--card:#1d192c;--ink:#f0eefa;--soft:#a9a3c2;--line:#322c48;--jac:#a993ff;--up:#5fd394;--down:#ff8d80}}
+:root{color-scheme:light;--bg:#fff;--ink:#1c1c1e;--soft:#75757a;--line:#ececee;--link:#4b3bb3;--up:#137a45;--down:#b3362c}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121214;--ink:#e8e8ea;--soft:#98989f;--line:#262629;--link:#b0a2ff;--up:#5fd394;--down:#ff8d80}}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;padding:16px;max-width:900px;margin:auto}
-h1,h2,.rank{font-family:"Roboto Condensed","Arial Narrow",system-ui,sans-serif}
-h1{font-size:2.4rem;color:var(--jac)}
-.note,.sub,footer{color:var(--soft);font-size:.85rem}
-main{display:grid;gap:14px;margin:16px 0}
-@media (min-width:760px){main{grid-template-columns:1fr 1fr;align-items:start}}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-ol{list-style:none;padding:0}
-li{display:grid;grid-template-columns:30px 40px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.rank{font-size:1.3rem;font-weight:700;text-align:right}
-.mv{font-size:.75rem;color:var(--soft)}.up{color:var(--up)}.down{color:var(--down)}
-a{color:inherit;text-decoration:none;font-weight:600}
-.song span{display:block;color:var(--soft);font-size:.82rem}
-.num{font-variant-numeric:tabular-nums;text-align:right}
+body{background:var(--bg);color:var(--ink);font:13px/1.5 ui-monospace,"Roboto Mono",Menlo,monospace;padding:12px;max-width:980px;margin:auto}
+header,nav{display:flex;align-items:center;gap:6px}
+header{justify-content:space-between}
+nav.period{margin:10px 0}
+h1{font-size:15px;white-space:nowrap}
+button{font:inherit;font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--soft);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#label{color:var(--soft);font-size:11px;margin-bottom:4px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th{color:var(--soft);font-weight:400}
+.t{text-align:left;width:100%}
+.t div{max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:760px){.t div{max-width:420px}}
+a{color:var(--link);text-decoration:none}
+.soft{color:var(--soft)}.up{color:var(--up)}.down{color:var(--down)}
+footer{color:var(--soft);font-size:11px;margin-top:16px}
 </style>
 </head>
 <body>
-<h1>Zim Charts</h1>
-<p class="sub" id="when">Loading</p>
-<main>
-<section><h2>Spotify movers</h2><p class="note">YouTube's Zimbabwe trending songs, ranked by worldwide Spotify plays gained per 24 hours.</p><ol id="sp"></ol></section>
-<section><h2>YouTube trending</h2><p class="note">Order of the trending playlist.</p><ol id="yt"></ol></section>
-</main>
-<footer>Unofficial hobby project. Not affiliated with Spotify or YouTube.</footer>
+<header><h1>music_zw tracker</h1>
+<nav id="source"><button data-v="youtube" aria-pressed="false">YouTube</button><button data-v="spotify" aria-pressed="true">Spotify</button></nav></header>
+<nav class="period" id="period"><button data-v="daily" aria-pressed="true">Daily</button><button data-v="weekly" aria-pressed="false">Weekly</button></nav>
+<p id="label">Loading</p>
+<div class="wrap"><table id="chart"></table></div>
+<footer id="foot"></footer>
 <script>
-function row(rank,mark,cls,s,num){
-  const li=document.createElement('li');
-  const el=(c,t)=>{const e=document.createElement('span');e.className=c;e.textContent=t;li.appendChild(e);return e};
-  el('rank',rank);el('mv '+cls,mark);
-  const song=el('song','');
-  const name=document.createElement(s.url&&s.status==='ok'?'a':'b');
-  name.textContent=s.title;if(name.tagName==='A')name.href=s.url;
-  const by=document.createElement('span');by.textContent=s.artist;
-  song.append(name,by);el('num',num);
-  return li;
+const n=v=>v==null?'–':v.toLocaleString('en-GB');
+const signed=v=>v==null?'–':(v>0?'+':'')+n(v);
+const tone=v=>v>0?'up':v<0?'down':'soft';
+const pick={source:'spotify',period:'daily'};
+let chart;
+function add(tr,text,cls,tag='td'){const c=document.createElement(tag);c.textContent=text;if(cls)c.className=cls;tr.append(c);return c}
+function title(tr,s){
+  const box=document.createElement('div');
+  const linked=s.url&&s.status==='ok';
+  const link=document.createElement(linked?'a':'span');
+  link.textContent=s.title;if(linked)link.href=s.url;
+  box.append(s.artist+' - ',link);
+  const key=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const others=(s.names||[]).filter(x=>key(x)!==key(s.artist));
+  if(others.length){const w=document.createElement('span');w.className='soft';w.textContent=' (w/ '+others.join(', ')+')';box.append(w)}
+  add(tr,'','t').append(box);
 }
-fetch('data/chart.json?'+Date.now()).then(r=>r.json()).then(c=>{
-  document.getElementById('when').textContent='Updated '+c.updated+' (Harare)';
-  const sp=document.getElementById('sp'),yt=document.getElementById('yt');
-  c.spotify.forEach(s=>{
-    const d=s.was?s.was-s.rank:0;
-    const mark=s.new?'New':!s.was?'':d>0?'▲ '+d:d<0?'▼ '+-d:'=';
-    sp.appendChild(row(s.rank,mark,d>0?'up':d<0?'down':'',s,(s.gain>=0?'+':'')+s.gain.toLocaleString('en-GB')));
+function draw(){
+  const sp=pick.source==='spotify',weekly=pick.period==='weekly';
+  const view=chart[pick.source][pick.period],t=document.getElementById('chart');
+  document.getElementById('label').textContent=view.label;
+  t.replaceChildren();
+  if(view.rows.length){
+    const h=t.insertRow();
+    ['Pos','P+','Artist and title',weekly?'Wks':'Days','Pk',...(sp?['Streams','Streams+','Total']:[])]
+      .forEach(x=>add(h,x,x==='Artist and title'?'t':'','th'));
+  }
+  view.rows.forEach(s=>{
+    const tr=t.insertRow(),m=s.move;
+    add(tr,s.pos??'–');
+    add(tr,!s.pos?s.note:s.new?'NEW':m==null?'–':m===0?'=':signed(m),s.new?'up':tone(m));
+    title(tr,s);
+    add(tr,s.count??'–');add(tr,s.peak??'–');
+    if(sp){add(tr,n(s.streams));add(tr,signed(s.change),tone(s.change));add(tr,n(s.total))}
   });
-  const why={check:'Needs check',not_found:'Not on Spotify',ok:'Waiting'};
-  c.unranked.forEach(s=>sp.appendChild(row('','','',s,why[s.status])));
-  c.youtube.forEach(s=>yt.appendChild(row(s.youtube,'','',s,'')));
-}).catch(()=>{document.getElementById('when').textContent='No chart yet. Run the workflow first.'});
+  const how=sp?'Streams: worldwide Spotify plays gained in the '+(weekly?'week':'day')+', for songs trending on YouTube in Zimbabwe.'
+    :weekly?'Ranked by average daily playlist position over the week.':'Order of the Trending 20 Zimbabwe playlist.';
+  document.getElementById('foot').textContent=how+' Updated '+chart.updated+' Harare. Unofficial hobby project.';
+}
+document.querySelectorAll('nav').forEach(nav=>nav.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  pick[nav.id]=b.dataset.v;
+  nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(chart)draw();
+});
+fetch('data/chart.json?'+Date.now()).then(r=>r.json()).then(c=>{chart=c;draw()})
+  .catch(()=>{document.getElementById('label').textContent='No chart yet. Run the workflow first.'});
 </script>
 </body>
 </html>
