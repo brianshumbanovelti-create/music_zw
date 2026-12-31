@@ -8,24 +8,33 @@
 :root{color-scheme:light;--bg:#fff;--ink:#1c1c1e;--soft:#75757a;--line:#ececee;--link:#4b3bb3;--up:#137a45;--down:#b3362c}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121214;--ink:#e8e8ea;--soft:#98989f;--line:#262629;--link:#b0a2ff;--up:#5fd394;--down:#ff8d80}}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:13px/1.5 ui-monospace,"Roboto Mono",Menlo,monospace;padding:12px;max-width:980px;margin:auto}
+body{background:var(--bg);color:var(--ink);font:11px/1.45 ui-monospace,"Roboto Mono",Menlo,monospace;padding:12px;max-width:980px;margin:auto}
 header,nav{display:flex;align-items:center;gap:6px}
 header{justify-content:space-between}
 nav.period{margin:10px 0}
-h1{font-size:15px;white-space:nowrap}
-button{font:inherit;font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--soft);cursor:pointer}
+h1{font-size:13px;white-space:nowrap}
+h2{font-size:13px}
+button{font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--soft);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-#label{color:var(--soft);font-size:11px;margin-bottom:4px}
+#label{color:var(--soft);font-size:10px;margin-bottom:4px}
 .wrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;white-space:nowrap}
 th,td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 th{color:var(--soft);font-weight:400}
 .t{text-align:left;width:100%}
-.t div{max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+.t div{max-width:46vw}
+.t b,.t small{display:block;overflow:hidden;text-overflow:ellipsis}
+.t small{color:var(--soft);font-size:10px}
+.song{cursor:pointer}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px;width:min(92vw,420px);margin:auto}
+dialog::backdrop{background:#0009}
+dialog small{color:var(--soft)}
+dialog p{margin:10px 0}
+dialog footer{display:flex;justify-content:space-between;align-items:center}
 @media (min-width:760px){.t div{max-width:420px}}
 a{color:var(--link);text-decoration:none}
 .soft{color:var(--soft)}.up{color:var(--up)}.down{color:var(--down)}
-footer{color:var(--soft);font-size:11px;margin-top:16px}
+footer{color:var(--soft);font-size:10px;margin-top:16px}
 </style>
 </head>
 <body>
@@ -35,6 +44,7 @@ footer{color:var(--soft);font-size:11px;margin-top:16px}
 <p id="label">Loading</p>
 <div class="wrap"><table id="chart"></table></div>
 <footer id="foot"></footer>
+<dialog id="about"><h2></h2><small></small><div></div><footer><a target="_blank" rel="noopener">Open in Spotify</a><form method="dialog"><button>Close</button></form></footer></dialog>
 <script>
 const n=v=>v==null?'–':v.toLocaleString('en-GB');
 const signed=v=>v==null?'–':(v>0?'+':'')+n(v);
@@ -44,14 +54,26 @@ let chart;
 function add(tr,text,cls,tag='td'){const c=document.createElement(tag);c.textContent=text;if(cls)c.className=cls;tr.append(c);return c}
 function title(tr,s){
   const box=document.createElement('div');
-  const linked=s.url&&s.status==='ok';
-  const link=document.createElement(linked?'a':'span');
-  link.textContent=s.title;if(linked)link.href=s.url;
-  box.append(s.artist+' - ',link);
+  const name=document.createElement('b');name.textContent=s.title;
+  const by=document.createElement('small');
   const key=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
   const others=(s.names||[]).filter(x=>key(x)!==key(s.artist));
-  if(others.length){const w=document.createElement('span');w.className='soft';w.textContent=' (w/ '+others.join(', ')+')';box.append(w)}
+  by.textContent=s.artist+(others.length?' (w/ '+others.join(', ')+')':'');
+  box.append(name,by);
   add(tr,'','t').append(box);
+  tr.className='song';tr.tabIndex=0;
+  tr.onclick=()=>open_(s);
+  tr.onkeydown=e=>{if(e.key==='Enter')open_(s)};
+}
+function open_(s){
+  const d=document.getElementById('about');
+  d.querySelector('h2').textContent=s.title;
+  d.querySelector('small').textContent=s.artist;
+  const body=d.querySelector('div');
+  body.replaceChildren(...((chart.stories||{})[s.id]||['No history yet.']).map(x=>{const p=document.createElement('p');p.textContent=x;return p}));
+  const a=d.querySelector('a');
+  a.hidden=!(s.url&&s.status==='ok');a.href=s.url||'#';
+  d.showModal();
 }
 function draw(){
   const sp=pick.source==='spotify',weekly=pick.period==='weekly';
