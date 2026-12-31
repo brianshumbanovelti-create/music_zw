@@ -17,70 +17,109 @@
    "artist": "Atenda Chinx",
    "url": "https://open.spotify.com/track/0lc4THGbqn4R4rBByr28QG",
    "released": "2026-12-07",
-   "status": "ok"
+   "status": "ok",
+   "names": [
+    "Learn Zimbabwe",
+    "Atenda chinx",
+    "Tocky Vibes"
+   ]
   },
   "Nhg--i48lKk": {
    "title": "PANO",
    "artist": "Sane Wav",
    "url": "https://open.spotify.com/track/5GuH2gphbuYp6rPdh4dBlp",
    "released": "2026-11-26",
-   "status": "ok"
+   "status": "ok",
+   "names": [
+    "sane.wav"
+   ]
   },
   "ebC-XNp3fvo": {
    "title": "MONEY TALK",
    "artist": "Jnr Spragga",
    "url": "https://open.spotify.com/track/0xjnT0XFmonhQlDLX9usl0",
    "released": "2026-12-04",
-   "status": "ok"
+   "status": "ok",
+   "names": [
+    "Jnr Spragga"
+   ]
   },
   "BGLcUUef4lY": {
    "title": "kana kwayedza",
    "artist": "Lanko Mutokonyo",
    "url": "https://open.spotify.com/track/3hl9u1qiPZj8lXm7gbXSsE",
    "released": "2026-12-18",
-   "status": "ok"
+   "status": "ok",
+   "names": [
+    "Lanko mutokonyo"
+   ]
   },
   "bM_Cy5bxJz4": {
    "title": "Musoro Unotema",
    "artist": "Holy Ten",
    "url": "https://open.spotify.com/track/4v0ihvEoq5iu2sVFhf1MjA",
    "released": "2026-12-09",
-   "status": "ok"
+   "status": "ok",
+   "names": [
+    "Holy Ten"
+   ]
   },
   "QkIMK3VEBgY": {
    "title": "Cutter Connection",
    "artist": "Bling4",
    "url": "https://open.spotify.com/track/2LkL3r2dRRATmVYjtljrrd",
    "released": "2026-12-24",
-   "status": "ok"
+   "status": "ok",
+   "names": [
+    "Bling4",
+    "Sane Wav"
+   ]
   },
   "_RSEaKw_BPg": {
    "title": "Wabhema Chamba",
    "artist": "Baba Harare",
    "url": "https://open.spotify.com/track/4e7i5z0ph3chpSphggD39p",
    "released": "2026-11-27",
-   "status": "ok"
+   "status": "ok",
+   "names": [
+    "Baba Harare"
+   ]
   },
   "6hDX3P8aCWI": {
    "title": "Dzoka",
    "artist": "MrCandy",
    "url": "https://open.spotify.com/track/3wr29LIaLfoTkbAOOqSVbE",
    "released": "2026-12-01",
-   "status": "ok"
+   "status": "ok",
+   "names": [
+    "Mr. Candy",
+    "Nutty O",
+    "Holy Ten"
+   ]
   },
   "duZvI9vwzjM": {
    "title": "Ndoudza Baba",
    "artist": "Psalmist Lamondy Dube",
    "url": "https://open.spotify.com/track/74hRo2HzQYjdlzo400YuFM",
    "released": "2026-12-21",
-   "status": "ok"
+   "status": "ok",
+   "names": [
+    "Psalmist Lamondy Dube"
+   ]
   },
   "0OM3bbHfiEo": {
    "title": "Xigubu",
    "artist": "ShakaMan YKTV",
    "url": "https://open.spotify.com/track/2e5cuM6f4AjiKH7EduACp8",
    "released": "2026-10-02",
-   "status": "ok"
+   "status": "ok",
+   "names": [
+    "ShakaMan YKTV",
+    "Lowbass Djy",
+    "Royal MusiQ",
+    "Ag'zo",
+    "Djy Mash SA"
+   ]
   }
  }
 }
