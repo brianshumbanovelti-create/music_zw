@@ -1,0 +1,7 @@
+{
+  "playlist_actor": "apidojo/youtube-playlist-scraper",
+  "playlist_input": {
+    "startUrls": ["https://m.youtube.com/playlist?list=OLAK5uy_ndXLe9NXleVXZiPlURIIlyGGqSmO90f2k"],
+    "maxItems": 20
+  }
+}
