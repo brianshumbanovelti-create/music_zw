@@ -3,6 +3,8 @@ import csv, json, os, re, sys, urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 SPOTIFY_ACTOR = "automation-lab~spotify-track-play-count-scraper"
+PLAYLIST_ID = "OLAK5uy_ndXLe9NXleVXZiPlURIIlyGGqSmO90f2k"
+TOP = 20
 START = "2027-01-01"          # readings before this date are saved but not ranked
 HARARE = timezone(timedelta(hours=2))
 FIELDS = ["time", "video_id", "url", "plays"]
@@ -26,6 +28,8 @@ def parse(video):
     text = re.sub(r"(?i)official\s*(music)?\s*(video|audio|visuali[sz]er)?", " ", text)
     channel = (video.get("channel") or {}).get("name") or video.get("channelName") or ""
     left, sep, right = text.partition("-")
+    if not sep and channel:                              # "Artist Song" with no dash
+        text = re.sub("(?i)" + re.escape(channel.strip()), " ", text)
     artist, title = (left, right) if sep else (channel, text)
     main = lambda s: re.split(r"(?i)\s(?:ft\.?|feat\.?|x|&)\s|,", s.strip())[0].strip()
     return main(title), main(artist)
@@ -37,15 +41,23 @@ def matches(row, video):
     artist_ok = any(norm(a) and norm(a) in seen for a in row.get("artistNames", []))
     return artist_ok and norm(row.get("trackName", "")) in seen
 
-def playlist(config, tracks):
-    """Current video ids. Falls back to the saved list if no actor is set."""
-    if not config["playlist_actor"]:
-        print("No playlist actor set: using the saved song list")
-        return tracks["playlist"], {}
-    videos = [v for v in apify(config["playlist_actor"], config["playlist_input"]) if v.get("id") and v.get("title")]
+def playlist():
+    """Current video ids, in order, from the free YouTube Data API."""
+    url = ("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50"
+           f"&playlistId={PLAYLIST_ID}&key={os.environ['YOUTUBE_API_KEY']}")
+    with urllib.request.urlopen(url, timeout=60) as r:
+        items = json.load(r)["items"]
+    videos = {}
+    for item in items:
+        s = item["snippet"]
+        channel = s.get("videoOwnerChannelTitle")        # missing on private or deleted videos
+        if channel:
+            i = s["resourceId"]["videoId"]
+            videos[i] = {"id": i, "title": s["title"], "channel": {"name": channel.strip()}}
     if not videos:
         sys.exit("Playlist returned nothing; stopping so no bad data is saved")
-    return [v["id"] for v in videos], {v["id"]: v for v in videos}
+    ids = list(videos)[:TOP]
+    return ids, videos
 
 def add_new(ids, videos, songs):
     """Search Spotify once for songs that have no link yet."""
@@ -248,11 +260,9 @@ def build(ids, songs):
         json.dump(chart, f, indent=1, ensure_ascii=False)
 
 def main():
-    with open("config.json") as f:
-        config = json.load(f)
     with open("data/tracks.json") as f:
         tracks = json.load(f)
-    ids, videos = playlist(config, tracks)
+    ids, videos = playlist()
     add_new(ids, videos, tracks["songs"])
     tracks["playlist"] = ids
     with open("data/tracks.json", "w") as f:       # save matches before the next paid call
