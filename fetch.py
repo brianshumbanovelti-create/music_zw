@@ -22,6 +22,33 @@ def apify(actor, body):
 def norm(text):
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
+def artists():
+    if not os.path.exists("zim_artists.txt"):           # only used to spot swapped names
+        return []
+    with open("zim_artists.txt", encoding="utf-8") as f:
+        return [x.strip().lower() for x in f if x.strip() and not x.startswith("#")]
+
+def named(text, names):
+    """True if a listed artist appears in the text as whole words."""
+    return any(re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", text.lower()) for n in names)
+
+def led_by(video, names):
+    """True if the uploader or lead artist is one of these names; featured artists do not count."""
+    channel = video.get("channel", {}).get("name", "")
+    title = re.sub(r"[\(\[][^\)\]]*[\)\]]", " ", video["title"])
+    leads = [re.split(r"(?i)\s(?:ft\.?|feat\.?)\s", part)[0] for part in re.split(r"[-–|:]", title)]
+    return any(named(t, names) for t in [channel, *leads])
+
+def fix_swaps(ids, videos, songs, names):
+    """Put artist and title the right way round when a title was written 'Song - Artist'."""
+    for i in ids:
+        song = songs.get(i)
+        if not song or i not in videos:
+            continue
+        who = names + [videos[i]["channel"]["name"].lower()]
+        if named(song["title"], who) and not named(song["artist"], who):
+            song["title"], song["artist"] = song["artist"], song["title"]
+
 def parse(video):
     """Turn a YouTube title into (song title, main artist)."""
     text = re.sub(r"[\(\[][^\)\]]*[\)\]]", " ", video["title"])
@@ -32,7 +59,19 @@ def parse(video):
         text = re.sub("(?i)" + re.escape(channel.strip()), " ", text)
     artist, title = (left, right) if sep else (channel, text)
     main = lambda s: re.split(r"(?i)\s(?:ft\.?|feat\.?|x|&)\s|,", s.strip())[0].strip()
+    ch = norm(channel)
+    is_channel = lambda side: bool(ch and norm(main(side))) and (norm(main(side)) in ch or ch in norm(side))
+    if sep and is_channel(title) and not is_channel(artist):   # uploaded as "Title - Artist"
+        artist, title = title, artist
     return main(title), main(artist)
+
+def unswap(song, row):
+    """Use Spotify's answer to fix a title and artist that are the wrong way round."""
+    names = [norm(a) for a in row.get("artistNames", [])]
+    track = norm(row.get("trackName", ""))
+    if track and norm(song["title"]) != track and (norm(song["artist"]) == track or norm(song["title"]) in names):
+        artist = song["title"] if norm(song["title"]) in names else row["artistNames"][0]
+        song["title"], song["artist"] = row["trackName"], artist
 
 def matches(row, video):
     """Accept only if an artist and the title both show up on YouTube."""
@@ -43,7 +82,7 @@ def matches(row, video):
 
 def playlist():
     """Current video ids, in order, from the free YouTube Data API."""
-    url = ("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50"
+    url = ("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=50"
            f"&playlistId={PLAYLIST_ID}&key={os.environ['YOUTUBE_API_KEY']}")
     with urllib.request.urlopen(url, timeout=60) as r:
         items = json.load(r)["items"]
@@ -53,15 +92,20 @@ def playlist():
         channel = s.get("videoOwnerChannelTitle")        # missing on private or deleted videos
         if channel:
             i = s["resourceId"]["videoId"]
-            videos[i] = {"id": i, "title": s["title"], "channel": {"name": channel.strip()}}
+            uploaded = (item.get("contentDetails") or {}).get("videoPublishedAt", "")
+            if uploaded:                                  # shown as the Harare date
+                uploaded = datetime.fromisoformat(uploaded.replace("Z", "+00:00")).astimezone(HARARE).date().isoformat()
+            videos[i] = {"id": i, "title": s["title"], "channel": {"name": channel.strip()}, "uploaded": uploaded}
     if not videos:
         sys.exit("Playlist returned nothing; stopping so no bad data is saved")
-    ids = list(videos)[:TOP]
-    return ids, videos
+    return list(videos), videos
 
 def add_new(ids, videos, songs):
     """Search Spotify once for songs that have no link yet."""
     queries = {}
+    for i in ids:                                    # re-read names of unconfirmed songs
+        if i in videos and songs.get(i, {}).get("status") == "check":
+            songs[i]["title"], songs[i]["artist"] = parse(videos[i])
     for i in ids:
         if i in videos and songs.get(i, {}).get("status") in (None, "not_found"):
             title, artist = parse(videos[i])
@@ -87,6 +131,7 @@ def record(ids, songs):
     for r in rows:                                   # keep featured artists for the page
         if r.get("trackUrl") in links:
             songs[links[r["trackUrl"]]]["names"] = r.get("artistNames", [])
+            unswap(songs[links[r["trackUrl"]]], r)
     now = datetime.now(HARARE).isoformat(timespec="seconds")
     new = [{"time": now, "video_id": links[r["trackUrl"]], "url": r["trackUrl"], "plays": r["playCount"]}
            for r in rows if r.get("trackUrl") in links and r.get("playCount") is not None]
@@ -158,45 +203,45 @@ def spotify_chart(ids, songs, marks, total, per):
     ranked = rows(order, orders[:-1], songs, lambda i: {
         "streams": today[i], "change": today[i] - before[i] if i in before else None,
         "total": total.get(i)})
-    why = {"check": "check", "not_found": "n/a"}
+    why = {"check": "check", "not_found": "no match"}
     rest = [{**songs.get(i, {"title": i, "artist": "", "url": "", "status": "not_found"}),
              "id": i, "pos": None, "note": why.get(songs.get(i, {}).get("status", "not_found"), ""),
              "total": total.get(i)} for i in ids if i not in today]
     return ranked + rest
 
 def story(i, song, sp, yt, readings, year):
-    """Plain sentences about one song since 1 January of `year`.
-    sp and yt map a date to that day's chart (list of ids)."""
+    """Two histories for one song since 1 January: Spotify sentences and YouTube sentences."""
     since = f"1 January {year}"
-    name = song.get("title", i)
-    out = []
-    if song.get("released"):
-        out.append(f"{name} by {song.get('artist', '')} was released on {day(song['released'])}.")
-    for label, charts in (("Spotify daily chart", sp), ("YouTube trending list", yt)):
+    def history(label, charts):
         on = [(d, c.index(i) + 1) for d, c in sorted(charts.items()) if i in c]
         if not on:
-            out.append(f"It has not appeared on the {label} since {since}.")
-            continue
+            return [f"It has not appeared on the {label} since {since}."]
         best = min(p for _, p in on)
-        best_day = next(d for d, p in on if p == best)
-        out.append(f"It entered the {label} at number {on[0][1]} on {day(on[0][0])}.")
-        out.append(f"Its highest position there is number {best}, first reached on {day(best_day)}. "
-                   f"Days on it: {len(on)}." + (f" Days at number 1: {sum(p == 1 for _, p in on)}." if best == 1 else ""))
-        latest = max(charts)
-        out.append(f"Latest position: number {on[-1][1]}." if on[-1][0] == latest
-                   else f"It was last there on {day(on[-1][0])}.")
+        first = next(d for d, p in on if p == best)
+        latest = f"Latest position: number {on[-1][1]}." if on[-1][0] == max(charts) \
+            else f"It was last there on {day(on[-1][0])}."
+        return [f"It entered the {label} at number {on[0][1]} on {day(on[0][0])}.",
+                f"Its highest position there is number {best}, first reached on {day(first)}. Days on it: {len(on)}."
+                + (f" Days at number 1: {sum(p == 1 for _, p in on)}." if best == 1 else ""), latest]
+    released = song.get("released") or ""
+    spotify = [f"Released on Spotify on {day(released) if len(released) == 10 else released}."] if released else []
+    spotify += history("Spotify daily chart", sp)
     if readings:
         first, last = readings[0], readings[-1]
-        gained = int(last["plays"]) - int(first["plays"])
         if len(readings) > 1:
-            out.append(f"Spotify plays gained since {day(first['time'][:10])}: {gained:,}.")
-        out.append(f"Total Spotify plays: {int(last['plays']):,}.")
-    return out
+            spotify.append(f"Spotify plays gained since {day(first['time'][:10])}: {int(last['plays']) - int(first['plays']):,}.")
+        spotify.append(f"Total Spotify plays: {int(last['plays']):,}.")
+    uploaded = song.get("uploaded")
+    youtube = [f"Uploaded to YouTube on {day(uploaded)}."] if uploaded else []
+    youtube += history("YouTube trending list", yt)
+    return {"spotify": spotify, "youtube": youtube}
 
-def build(ids, songs):
+def build(ids, songs, excluded=frozenset()):
     days, total, lists, every = {}, {}, {}, []
     with open("data/plays.csv") as f:
         for r in csv.DictReader(f):
+            if r["video_id"] in excluded:
+                continue
             total[r["video_id"]] = int(r["plays"])          # latest lifetime count
             every.append(r)
             if r["time"][:10] >= START:
@@ -204,7 +249,8 @@ def build(ids, songs):
     with open("data/youtube.csv") as f:
         for r in csv.DictReader(f):
             lists.setdefault(r["time"][:10], {}).setdefault(r["time"], []).append(r["video_id"])
-    lists = {d: runs[max(runs)] for d, runs in lists.items()}   # last run of the day
+    lists = {d: [i for i in runs[max(runs)] if i not in excluded]      # last run of the day
+             for d, runs in lists.items()}
 
     now = datetime.now(HARARE)
     dates = sorted(days)
@@ -254,24 +300,56 @@ def build(ids, songs):
                         [r for r in every if r["video_id"] == i and r["time"][:10] >= since], year)
                for i in shown}
 
+    first_seen = {}
+    for d in sorted(lists):
+        for i in lists[d]:
+            first_seen.setdefault(i, d)
+    for view in (*spotify.values(), *youtube.values()):
+        for r in view["rows"]:
+            if r.get("move") is None and first_seen.get(r["id"]) == max(lists):
+                r["new"], r["note"] = True, "NEW"
+
     chart = {"updated": f"{day(now.date())}, {now:%H:%M}", "spotify": spotify, "youtube": youtube,
              "stories": stories}
     with open("data/chart.json", "w") as f:
         json.dump(chart, f, indent=1, ensure_ascii=False)
 
+def load_edits():
+    """Changes exported from the page: corrected names and removed artists."""
+    if not os.path.exists("data/edits.json"):
+        return {}, []
+    with open("data/edits.json", encoding="utf-8") as f:
+        e = json.load(f)
+    return e.get("songs", {}), [x.strip().lower() for x in e.get("hidden", []) if x.strip()]
+
 def main():
     with open("data/tracks.json") as f:
         tracks = json.load(f)
     ids, videos = playlist()
-    add_new(ids, videos, tracks["songs"])
+    names = artists()
+    fixes, hidden = load_edits()
+    songs = tracks["songs"]
+    excluded = {i: v["title"] for i, v in videos.items() if led_by(v, hidden)}
+    excluded.update({i: s["title"] for i, s in songs.items()
+                     if named(fixes.get(i, s).get("artist", ""), hidden)})
+    tracks["excluded"] = excluded                        # only artists you removed
+    ids = [i for i in ids if i not in excluded][:TOP]
+    add_new(ids, videos, songs)
+    fix_swaps(ids, videos, songs, names)
     tracks["playlist"] = ids
     with open("data/tracks.json", "w") as f:       # save matches before the next paid call
         json.dump(tracks, f, indent=1, ensure_ascii=False)
     record(ids, tracks["songs"])
     save_youtube(ids)
+    for i in ids:
+        if i in songs:
+            songs[i]["uploaded"] = videos[i]["uploaded"]
+    for i, fix in fixes.items():                         # your edits win
+        if i in songs:
+            songs[i].update(fix)
     with open("data/tracks.json", "w") as f:
         json.dump(tracks, f, indent=1, ensure_ascii=False)
-    build(ids, tracks["songs"])
+    build(ids, tracks["songs"], set(excluded))
 
 if __name__ == "__main__":
     main()
