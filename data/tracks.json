@@ -32,7 +32,8 @@
     "Learn Zimbabwe",
     "Atenda chinx",
     "Tocky Vibes"
-   ]
+   ],
+   "uploaded": "2026-12-07"
   },
   "Nhg--i48lKk": {
    "title": "PANO",
@@ -42,7 +43,8 @@
    "status": "ok",
    "names": [
     "sane.wav"
-   ]
+   ],
+   "uploaded": "2026-11-26"
   },
   "ebC-XNp3fvo": {
    "title": "MONEY TALK",
@@ -52,7 +54,8 @@
    "status": "ok",
    "names": [
     "Jnr Spragga"
-   ]
+   ],
+   "uploaded": "2026-12-04"
   },
   "BGLcUUef4lY": {
    "title": "kana kwayedza",
@@ -62,7 +65,8 @@
    "status": "ok",
    "names": [
     "Lanko mutokonyo"
-   ]
+   ],
+   "uploaded": "2026-12-21"
   },
   "bM_Cy5bxJz4": {
    "title": "Musoro Unotema",
@@ -72,7 +76,8 @@
    "status": "ok",
    "names": [
     "Holy Ten"
-   ]
+   ],
+   "uploaded": "2026-12-09"
   },
   "QkIMK3VEBgY": {
    "title": "Cutter Connection",
@@ -83,7 +88,8 @@
    "names": [
     "Bling4",
     "Sane Wav"
-   ]
+   ],
+   "uploaded": "2026-12-24"
   },
   "_RSEaKw_BPg": {
    "title": "Wabhema Chamba",
@@ -93,7 +99,8 @@
    "status": "ok",
    "names": [
     "Baba Harare"
-   ]
+   ],
+   "uploaded": "2026-11-27"
   },
   "6hDX3P8aCWI": {
    "title": "Dzoka",
@@ -105,7 +112,8 @@
     "Mr. Candy",
     "Nutty O",
     "Holy Ten"
-   ]
+   ],
+   "uploaded": "2026-12-01"
   },
   "duZvI9vwzjM": {
    "title": "Ndoudza Baba",
@@ -115,7 +123,8 @@
    "status": "ok",
    "names": [
     "Psalmist Lamondy Dube"
-   ]
+   ],
+   "uploaded": "2026-12-22"
   },
   "0OM3bbHfiEo": {
    "title": "Xigubu",
@@ -129,14 +138,16 @@
     "Royal MusiQ",
     "Ag'zo",
     "Djy Mash SA"
-   ]
+   ],
+   "uploaded": "2026-12-09"
   },
   "kSoVrwuu5ic": {
    "title": "Mukana",
    "artist": "Jnr Spragga",
    "url": "",
    "released": "",
-   "status": "not_found"
+   "status": "not_found",
+   "uploaded": "2026-12-31"
   },
   "TGP-iy1_khA": {
    "title": "Tsvarakadenga",
@@ -148,7 +159,8 @@
     "King98",
     "Hulengende",
     "Madedido"
-   ]
+   ],
+   "uploaded": "2026-12-18"
   },
   "ln51g7ZAGq0": {
    "title": "Mubrain",
@@ -159,7 +171,8 @@
    "names": [
     "Shashl",
     "Hulengende"
-   ]
+   ],
+   "uploaded": "2026-12-09"
   },
   "xrSWaIdEFC8": {
    "title": "Zvivindi",
@@ -170,7 +183,8 @@
    "names": [
     "Shinsoman",
     "Atenda chinx"
-   ]
+   ],
+   "uploaded": "2026-12-04"
   },
   "-kHHldT6VLI": {
    "title": "PAGEDHI PENYU",
@@ -180,7 +194,8 @@
    "status": "ok",
    "names": [
     "Nashie Zim"
-   ]
+   ],
+   "uploaded": "2026-12-01"
   },
   "GiQ8O2nYdZs": {
    "title": "BETHII BETHII",
@@ -193,21 +208,24 @@
     "Dladla Mshunqisi",
     "Anathii Deejay",
     "FROSTIYANO"
-   ]
+   ],
+   "uploaded": "2026-11-30"
   },
   "d_QeukUac2U": {
    "title": "BABA KANA TANAMATA | Munyaradze Vanochema",
    "artist": "Cima Melodies",
    "url": "",
    "released": "",
-   "status": "not_found"
+   "status": "not_found",
+   "uploaded": "2026-11-30"
   },
   "ZdXW4As9dko": {
-   "title": "Hulengende   Tsvimbo Mutauro Album",
-   "artist": "Siyai Madrugs",
+   "title": "Siyai Madrugs",
+   "artist": "Hulengende   Tsvimbo Mutauro Album",
    "url": "",
    "released": "",
-   "status": "not_found"
+   "status": "not_found",
+   "uploaded": "2026-11-28"
   },
   "R-3BNMePK3Y": {
    "title": "Brugwa Rafunga Bhande",
@@ -217,14 +235,17 @@
    "status": "ok",
    "names": [
     "Denzel"
-   ]
+   ],
+   "uploaded": "2026-12-14"
   },
   "8xB0Qh3YDIc": {
    "title": "Ndanzwa Mazwi",
    "artist": "Zondie",
    "url": "",
    "released": "",
-   "status": "not_found"
+   "status": "not_found",
+   "uploaded": "2026-12-20"
   }
- }
+ },
+ "excluded": {}
 }
