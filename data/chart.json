@@ -1,11 +1,11 @@
 {
- "updated": "1 January 2027, 20:47",
+ "updated": "1 January 2027, 23:53",
  "spotify": {
   "daily": {
    "label": "First daily chart: 2 January 2027",
    "rows": [
     {
-     "title": "Jnr Spragga   Mukana",
+     "title": "Mukana",
      "artist": "Jnr Spragga",
      "url": "",
      "released": "",
@@ -147,6 +147,146 @@
      "pos": null,
      "note": "",
      "total": 4045742
+    },
+    {
+     "title": "Dzoka",
+     "artist": "MrCandy",
+     "url": "https://open.spotify.com/track/3wr29LIaLfoTkbAOOqSVbE",
+     "released": "2026-12-01",
+     "status": "ok",
+     "names": [
+      "Mr. Candy",
+      "Nutty O",
+      "Holy Ten"
+     ],
+     "id": "6hDX3P8aCWI",
+     "pos": null,
+     "note": "",
+     "total": 27431
+    },
+    {
+     "title": "Tsvarakadenga",
+     "artist": "King98",
+     "url": "https://open.spotify.com/track/3tsXOpZEsWhXn9ICzMlPI1",
+     "released": "2026-12-18",
+     "status": "ok",
+     "names": [
+      "King98",
+      "Hulengende",
+      "Madedido"
+     ],
+     "id": "TGP-iy1_khA",
+     "pos": null,
+     "note": "",
+     "total": 12838
+    },
+    {
+     "title": "Mubrain",
+     "artist": "Shashl",
+     "url": "https://open.spotify.com/track/4GNkh2M0RAwUmNITKv1ypa",
+     "released": "2026-12-09",
+     "status": "ok",
+     "names": [
+      "Shashl",
+      "Hulengende"
+     ],
+     "id": "ln51g7ZAGq0",
+     "pos": null,
+     "note": "",
+     "total": 61114
+    },
+    {
+     "title": "Zvivindi",
+     "artist": "Shinsoman",
+     "url": "https://open.spotify.com/track/67UozK7KFKPrWvI2lJfeL0",
+     "released": "2026-12-04",
+     "status": "ok",
+     "names": [
+      "Shinsoman",
+      "Atenda chinx"
+     ],
+     "id": "xrSWaIdEFC8",
+     "pos": null,
+     "note": "",
+     "total": 44616
+    },
+    {
+     "title": "PAGEDHI PENYU",
+     "artist": "Nashie Zim",
+     "url": "https://open.spotify.com/track/5Iy3bdxGtuEF3USpZ7LQgy",
+     "released": "2026-12-01",
+     "status": "ok",
+     "names": [
+      "Nashie Zim"
+     ],
+     "id": "-kHHldT6VLI",
+     "pos": null,
+     "note": "",
+     "total": 60817
+    },
+    {
+     "title": "BETHII BETHII",
+     "artist": "BELLO B",
+     "url": "https://open.spotify.com/track/1JJh4qzoGQU4pFitL870i3",
+     "released": "2026-10-02",
+     "status": "ok",
+     "names": [
+      "Bello B",
+      "Dladla Mshunqisi",
+      "Anathii Deejay",
+      "FROSTIYANO"
+     ],
+     "id": "GiQ8O2nYdZs",
+     "pos": null,
+     "note": "",
+     "total": 6010949
+    },
+    {
+     "title": "BABA KANA TANAMATA | Munyaradze Vanochema",
+     "artist": "Cima Melodies",
+     "url": "",
+     "released": "",
+     "status": "not_found",
+     "id": "d_QeukUac2U",
+     "pos": null,
+     "note": "n/a",
+     "total": null
+    },
+    {
+     "title": "Hulengende   Tsvimbo Mutauro Album",
+     "artist": "Siyai Madrugs",
+     "url": "",
+     "released": "",
+     "status": "not_found",
+     "id": "ZdXW4As9dko",
+     "pos": null,
+     "note": "n/a",
+     "total": null
+    },
+    {
+     "title": "Brugwa Rafunga Bhande",
+     "artist": "Denzel",
+     "url": "https://open.spotify.com/track/77aRjuVAvZImUsbRtUG1HC",
+     "released": "2026-12-14",
+     "status": "ok",
+     "names": [
+      "Denzel"
+     ],
+     "id": "R-3BNMePK3Y",
+     "pos": null,
+     "note": "",
+     "total": 17214
+    },
+    {
+     "title": "Ndanzwa Mazwi",
+     "artist": "Zondie",
+     "url": "",
+     "released": "",
+     "status": "not_found",
+     "id": "8xB0Qh3YDIc",
+     "pos": null,
+     "note": "n/a",
+     "total": null
     }
    ]
   },
@@ -160,7 +300,7 @@
    "label": "1 January 2027",
    "rows": [
     {
-     "title": "Jnr Spragga   Mukana",
+     "title": "Mukana",
      "artist": "Jnr Spragga",
      "url": "",
      "released": "",
@@ -322,6 +462,166 @@
      "new": false,
      "count": 1,
      "peak": 10
+    },
+    {
+     "title": "Dzoka",
+     "artist": "MrCandy",
+     "url": "https://open.spotify.com/track/3wr29LIaLfoTkbAOOqSVbE",
+     "released": "2026-12-01",
+     "status": "ok",
+     "names": [
+      "Mr. Candy",
+      "Nutty O",
+      "Holy Ten"
+     ],
+     "id": "6hDX3P8aCWI",
+     "pos": 11,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 11
+    },
+    {
+     "title": "Tsvarakadenga",
+     "artist": "King98",
+     "url": "https://open.spotify.com/track/3tsXOpZEsWhXn9ICzMlPI1",
+     "released": "2026-12-18",
+     "status": "ok",
+     "names": [
+      "King98",
+      "Hulengende",
+      "Madedido"
+     ],
+     "id": "TGP-iy1_khA",
+     "pos": 12,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 12
+    },
+    {
+     "title": "Mubrain",
+     "artist": "Shashl",
+     "url": "https://open.spotify.com/track/4GNkh2M0RAwUmNITKv1ypa",
+     "released": "2026-12-09",
+     "status": "ok",
+     "names": [
+      "Shashl",
+      "Hulengende"
+     ],
+     "id": "ln51g7ZAGq0",
+     "pos": 13,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 13
+    },
+    {
+     "title": "Zvivindi",
+     "artist": "Shinsoman",
+     "url": "https://open.spotify.com/track/67UozK7KFKPrWvI2lJfeL0",
+     "released": "2026-12-04",
+     "status": "ok",
+     "names": [
+      "Shinsoman",
+      "Atenda chinx"
+     ],
+     "id": "xrSWaIdEFC8",
+     "pos": 14,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 14
+    },
+    {
+     "title": "PAGEDHI PENYU",
+     "artist": "Nashie Zim",
+     "url": "https://open.spotify.com/track/5Iy3bdxGtuEF3USpZ7LQgy",
+     "released": "2026-12-01",
+     "status": "ok",
+     "names": [
+      "Nashie Zim"
+     ],
+     "id": "-kHHldT6VLI",
+     "pos": 15,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 15
+    },
+    {
+     "title": "BETHII BETHII",
+     "artist": "BELLO B",
+     "url": "https://open.spotify.com/track/1JJh4qzoGQU4pFitL870i3",
+     "released": "2026-10-02",
+     "status": "ok",
+     "names": [
+      "Bello B",
+      "Dladla Mshunqisi",
+      "Anathii Deejay",
+      "FROSTIYANO"
+     ],
+     "id": "GiQ8O2nYdZs",
+     "pos": 16,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 16
+    },
+    {
+     "title": "BABA KANA TANAMATA | Munyaradze Vanochema",
+     "artist": "Cima Melodies",
+     "url": "",
+     "released": "",
+     "status": "not_found",
+     "id": "d_QeukUac2U",
+     "pos": 17,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 17
+    },
+    {
+     "title": "Hulengende   Tsvimbo Mutauro Album",
+     "artist": "Siyai Madrugs",
+     "url": "",
+     "released": "",
+     "status": "not_found",
+     "id": "ZdXW4As9dko",
+     "pos": 18,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 18
+    },
+    {
+     "title": "Brugwa Rafunga Bhande",
+     "artist": "Denzel",
+     "url": "https://open.spotify.com/track/77aRjuVAvZImUsbRtUG1HC",
+     "released": "2026-12-14",
+     "status": "ok",
+     "names": [
+      "Denzel"
+     ],
+     "id": "R-3BNMePK3Y",
+     "pos": 19,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 19
+    },
+    {
+     "title": "Ndanzwa Mazwi",
+     "artist": "Zondie",
+     "url": "",
+     "released": "",
+     "status": "not_found",
+     "id": "8xB0Qh3YDIc",
+     "pos": 20,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 20
     }
    ]
   },
@@ -331,6 +631,32 @@
   }
  },
  "stories": {
+  "GiQ8O2nYdZs": [
+   "BETHII BETHII by BELLO B was released on 2 October 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 16 on 1 January 2027.",
+   "Its highest position there is number 16, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 16.",
+   "Total Spotify plays: 6,010,949."
+  ],
+  "BGLcUUef4lY": [
+   "kana kwayedza by Lanko Mutokonyo was released on 18 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 5 on 1 January 2027.",
+   "Its highest position there is number 5, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 5.",
+   "Spotify plays gained since 1 January 2027: 0.",
+   "Total Spotify plays: 22,307."
+  ],
+  "_RSEaKw_BPg": [
+   "Wabhema Chamba by Baba Harare was released on 27 November 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 8 on 1 January 2027.",
+   "Its highest position there is number 8, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 8.",
+   "Spotify plays gained since 1 January 2027: 0.",
+   "Total Spotify plays: 139,916."
+  ],
   "Nhg--i48lKk": [
    "PANO by Sane Wav was released on 26 November 2026.",
    "It has not appeared on the Spotify daily chart since 1 January 2027.",
@@ -339,6 +665,21 @@
    "Latest position: number 3.",
    "Spotify plays gained since 1 January 2027: 0.",
    "Total Spotify plays: 687,380."
+  ],
+  "ebC-XNp3fvo": [
+   "MONEY TALK by Jnr Spragga was released on 4 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 4 on 1 January 2027.",
+   "Its highest position there is number 4, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 4.",
+   "Spotify plays gained since 1 January 2027: 0.",
+   "Total Spotify plays: 193,014."
+  ],
+  "8xB0Qh3YDIc": [
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 20 on 1 January 2027.",
+   "Its highest position there is number 20, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 20."
   ],
   "bM_Cy5bxJz4": [
    "Musoro Unotema by Holy Ten was released on 9 December 2026.",
@@ -349,14 +690,84 @@
    "Spotify plays gained since 1 January 2027: 0.",
    "Total Spotify plays: 125,181."
   ],
-  "_RSEaKw_BPg": [
-   "Wabhema Chamba by Baba Harare was released on 27 November 2026.",
+  "R-3BNMePK3Y": [
+   "Brugwa Rafunga Bhande by Denzel was released on 14 December 2026.",
    "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It entered the YouTube trending list at number 8 on 1 January 2027.",
-   "Its highest position there is number 8, first reached on 1 January 2027. Days on it: 1.",
-   "Latest position: number 8.",
+   "It entered the YouTube trending list at number 19 on 1 January 2027.",
+   "Its highest position there is number 19, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 19.",
+   "Total Spotify plays: 17,214."
+  ],
+  "xrSWaIdEFC8": [
+   "Zvivindi by Shinsoman was released on 4 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 14 on 1 January 2027.",
+   "Its highest position there is number 14, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 14.",
+   "Total Spotify plays: 44,616."
+  ],
+  "QkIMK3VEBgY": [
+   "Cutter Connection by Bling4 was released on 24 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 6 on 1 January 2027.",
+   "Its highest position there is number 6, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 6.",
    "Spotify plays gained since 1 January 2027: 0.",
-   "Total Spotify plays: 139,916."
+   "Total Spotify plays: 9,222."
+  ],
+  "ln51g7ZAGq0": [
+   "Mubrain by Shashl was released on 9 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 13 on 1 January 2027.",
+   "Its highest position there is number 13, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 13.",
+   "Total Spotify plays: 61,114."
+  ],
+  "ZdXW4As9dko": [
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 18 on 1 January 2027.",
+   "Its highest position there is number 18, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 18."
+  ],
+  "TGP-iy1_khA": [
+   "Tsvarakadenga by King98 was released on 18 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 12 on 1 January 2027.",
+   "Its highest position there is number 12, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 12.",
+   "Total Spotify plays: 12,838."
+  ],
+  "duZvI9vwzjM": [
+   "Ndoudza Baba by Psalmist Lamondy Dube was released on 21 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 9 on 1 January 2027.",
+   "Its highest position there is number 9, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 9.",
+   "Spotify plays gained since 1 January 2027: 0.",
+   "Total Spotify plays: 14,210."
+  ],
+  "0OM3bbHfiEo": [
+   "Xigubu by ShakaMan YKTV was released on 2 October 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 10 on 1 January 2027.",
+   "Its highest position there is number 10, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 10.",
+   "Spotify plays gained since 1 January 2027: 0.",
+   "Total Spotify plays: 4,045,742."
+  ],
+  "d_QeukUac2U": [
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 17 on 1 January 2027.",
+   "Its highest position there is number 17, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 17."
+  ],
+  "6hDX3P8aCWI": [
+   "Dzoka by MrCandy was released on 1 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 11 on 1 January 2027.",
+   "Its highest position there is number 11, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 11.",
+   "Total Spotify plays: 27,431."
   ],
   "kSoVrwuu5ic": [
    "It has not appeared on the Spotify daily chart since 1 January 2027.",
@@ -373,50 +784,13 @@
    "Spotify plays gained since 1 January 2027: 0.",
    "Total Spotify plays: 241,272."
   ],
-  "BGLcUUef4lY": [
-   "kana kwayedza by Lanko Mutokonyo was released on 18 December 2026.",
+  "-kHHldT6VLI": [
+   "PAGEDHI PENYU by Nashie Zim was released on 1 December 2026.",
    "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It entered the YouTube trending list at number 5 on 1 January 2027.",
-   "Its highest position there is number 5, first reached on 1 January 2027. Days on it: 1.",
-   "Latest position: number 5.",
-   "Spotify plays gained since 1 January 2027: 0.",
-   "Total Spotify plays: 22,307."
-  ],
-  "ebC-XNp3fvo": [
-   "MONEY TALK by Jnr Spragga was released on 4 December 2026.",
-   "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It entered the YouTube trending list at number 4 on 1 January 2027.",
-   "Its highest position there is number 4, first reached on 1 January 2027. Days on it: 1.",
-   "Latest position: number 4.",
-   "Spotify plays gained since 1 January 2027: 0.",
-   "Total Spotify plays: 193,014."
-  ],
-  "0OM3bbHfiEo": [
-   "Xigubu by ShakaMan YKTV was released on 2 October 2026.",
-   "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It entered the YouTube trending list at number 10 on 1 January 2027.",
-   "Its highest position there is number 10, first reached on 1 January 2027. Days on it: 1.",
-   "Latest position: number 10.",
-   "Spotify plays gained since 1 January 2027: 0.",
-   "Total Spotify plays: 4,045,742."
-  ],
-  "QkIMK3VEBgY": [
-   "Cutter Connection by Bling4 was released on 24 December 2026.",
-   "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It entered the YouTube trending list at number 6 on 1 January 2027.",
-   "Its highest position there is number 6, first reached on 1 January 2027. Days on it: 1.",
-   "Latest position: number 6.",
-   "Spotify plays gained since 1 January 2027: 0.",
-   "Total Spotify plays: 9,222."
-  ],
-  "duZvI9vwzjM": [
-   "Ndoudza Baba by Psalmist Lamondy Dube was released on 21 December 2026.",
-   "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It entered the YouTube trending list at number 9 on 1 January 2027.",
-   "Its highest position there is number 9, first reached on 1 January 2027. Days on it: 1.",
-   "Latest position: number 9.",
-   "Spotify plays gained since 1 January 2027: 0.",
-   "Total Spotify plays: 14,210."
+   "It entered the YouTube trending list at number 15 on 1 January 2027.",
+   "Its highest position there is number 15, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 15.",
+   "Total Spotify plays: 60,817."
   ]
  }
 }

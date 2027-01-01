@@ -9,7 +9,17 @@
   "bM_Cy5bxJz4",
   "_RSEaKw_BPg",
   "duZvI9vwzjM",
-  "0OM3bbHfiEo"
+  "0OM3bbHfiEo",
+  "6hDX3P8aCWI",
+  "TGP-iy1_khA",
+  "ln51g7ZAGq0",
+  "xrSWaIdEFC8",
+  "-kHHldT6VLI",
+  "GiQ8O2nYdZs",
+  "d_QeukUac2U",
+  "ZdXW4As9dko",
+  "R-3BNMePK3Y",
+  "8xB0Qh3YDIc"
  ],
  "songs": {
   "v5CnpQHAmew": {
@@ -122,8 +132,96 @@
    ]
   },
   "kSoVrwuu5ic": {
-   "title": "Jnr Spragga   Mukana",
+   "title": "Mukana",
    "artist": "Jnr Spragga",
+   "url": "",
+   "released": "",
+   "status": "not_found"
+  },
+  "TGP-iy1_khA": {
+   "title": "Tsvarakadenga",
+   "artist": "King98",
+   "url": "https://open.spotify.com/track/3tsXOpZEsWhXn9ICzMlPI1",
+   "released": "2026-12-18",
+   "status": "ok",
+   "names": [
+    "King98",
+    "Hulengende",
+    "Madedido"
+   ]
+  },
+  "ln51g7ZAGq0": {
+   "title": "Mubrain",
+   "artist": "Shashl",
+   "url": "https://open.spotify.com/track/4GNkh2M0RAwUmNITKv1ypa",
+   "released": "2026-12-09",
+   "status": "ok",
+   "names": [
+    "Shashl",
+    "Hulengende"
+   ]
+  },
+  "xrSWaIdEFC8": {
+   "title": "Zvivindi",
+   "artist": "Shinsoman",
+   "url": "https://open.spotify.com/track/67UozK7KFKPrWvI2lJfeL0",
+   "released": "2026-12-04",
+   "status": "ok",
+   "names": [
+    "Shinsoman",
+    "Atenda chinx"
+   ]
+  },
+  "-kHHldT6VLI": {
+   "title": "PAGEDHI PENYU",
+   "artist": "Nashie Zim",
+   "url": "https://open.spotify.com/track/5Iy3bdxGtuEF3USpZ7LQgy",
+   "released": "2026-12-01",
+   "status": "ok",
+   "names": [
+    "Nashie Zim"
+   ]
+  },
+  "GiQ8O2nYdZs": {
+   "title": "BETHII BETHII",
+   "artist": "BELLO B",
+   "url": "https://open.spotify.com/track/1JJh4qzoGQU4pFitL870i3",
+   "released": "2026-10-02",
+   "status": "ok",
+   "names": [
+    "Bello B",
+    "Dladla Mshunqisi",
+    "Anathii Deejay",
+    "FROSTIYANO"
+   ]
+  },
+  "d_QeukUac2U": {
+   "title": "BABA KANA TANAMATA | Munyaradze Vanochema",
+   "artist": "Cima Melodies",
+   "url": "",
+   "released": "",
+   "status": "not_found"
+  },
+  "ZdXW4As9dko": {
+   "title": "Hulengende   Tsvimbo Mutauro Album",
+   "artist": "Siyai Madrugs",
+   "url": "",
+   "released": "",
+   "status": "not_found"
+  },
+  "R-3BNMePK3Y": {
+   "title": "Brugwa Rafunga Bhande",
+   "artist": "Denzel",
+   "url": "https://open.spotify.com/track/77aRjuVAvZImUsbRtUG1HC",
+   "released": "2026-12-14",
+   "status": "ok",
+   "names": [
+    "Denzel"
+   ]
+  },
+  "8xB0Qh3YDIc": {
+   "title": "Ndanzwa Mazwi",
+   "artist": "Zondie",
    "url": "",
    "released": "",
    "status": "not_found"
