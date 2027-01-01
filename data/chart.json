@@ -1,9 +1,20 @@
 {
- "updated": "31 December 2026, 14:46",
+ "updated": "1 January 2027, 11:54",
  "spotify": {
   "daily": {
    "label": "First daily chart: 2 January 2027",
    "rows": [
+    {
+     "title": "Jnr Spragga   Mukana",
+     "artist": "Jnr Spragga",
+     "url": "",
+     "released": "",
+     "status": "not_found",
+     "id": "kSoVrwuu5ic",
+     "pos": null,
+     "note": "n/a",
+     "total": null
+    },
     {
      "title": "Tarambana",
      "artist": "Atenda Chinx",
@@ -18,7 +29,7 @@
      "id": "v5CnpQHAmew",
      "pos": null,
      "note": "",
-     "total": 229849
+     "total": 241272
     },
     {
      "title": "PANO",
@@ -32,7 +43,7 @@
      "id": "Nhg--i48lKk",
      "pos": null,
      "note": "",
-     "total": 672380
+     "total": 687380
     },
     {
      "title": "MONEY TALK",
@@ -46,7 +57,7 @@
      "id": "ebC-XNp3fvo",
      "pos": null,
      "note": "",
-     "total": 185542
+     "total": 193014
     },
     {
      "title": "kana kwayedza",
@@ -60,7 +71,7 @@
      "id": "BGLcUUef4lY",
      "pos": null,
      "note": "",
-     "total": 20026
+     "total": 22307
     },
     {
      "title": "Cutter Connection",
@@ -75,7 +86,7 @@
      "id": "QkIMK3VEBgY",
      "pos": null,
      "note": "",
-     "total": 7506
+     "total": 9222
     },
     {
      "title": "Musoro Unotema",
@@ -89,7 +100,7 @@
      "id": "bM_Cy5bxJz4",
      "pos": null,
      "note": "",
-     "total": 122574
+     "total": 125181
     },
     {
      "title": "Wabhema Chamba",
@@ -103,23 +114,7 @@
      "id": "_RSEaKw_BPg",
      "pos": null,
      "note": "",
-     "total": 137138
-    },
-    {
-     "title": "Dzoka",
-     "artist": "MrCandy",
-     "url": "https://open.spotify.com/track/3wr29LIaLfoTkbAOOqSVbE",
-     "released": "2026-12-01",
-     "status": "ok",
-     "names": [
-      "Mr. Candy",
-      "Nutty O",
-      "Holy Ten"
-     ],
-     "id": "6hDX3P8aCWI",
-     "pos": null,
-     "note": "",
-     "total": 26424
+     "total": 139916
     },
     {
      "title": "Ndoudza Baba",
@@ -133,7 +128,7 @@
      "id": "duZvI9vwzjM",
      "pos": null,
      "note": "",
-     "total": 12158
+     "total": 14210
     },
     {
      "title": "Xigubu",
@@ -151,7 +146,7 @@
      "id": "0OM3bbHfiEo",
      "pos": null,
      "note": "",
-     "total": 3933676
+     "total": 4045742
     }
    ]
   },
@@ -162,8 +157,21 @@
  },
  "youtube": {
   "daily": {
-   "label": "31 December 2026",
+   "label": "1 January 2027",
    "rows": [
+    {
+     "title": "Jnr Spragga   Mukana",
+     "artist": "Jnr Spragga",
+     "url": "",
+     "released": "",
+     "status": "not_found",
+     "id": "kSoVrwuu5ic",
+     "pos": 1,
+     "move": null,
+     "new": false,
+     "count": 1,
+     "peak": 1
+    },
     {
      "title": "Tarambana",
      "artist": "Atenda Chinx",
@@ -176,11 +184,11 @@
       "Tocky Vibes"
      ],
      "id": "v5CnpQHAmew",
-     "pos": 1,
+     "pos": 2,
      "move": null,
      "new": false,
      "count": 1,
-     "peak": 1
+     "peak": 2
     },
     {
      "title": "PANO",
@@ -192,11 +200,11 @@
       "sane.wav"
      ],
      "id": "Nhg--i48lKk",
-     "pos": 2,
+     "pos": 3,
      "move": null,
      "new": false,
      "count": 1,
-     "peak": 2
+     "peak": 3
     },
     {
      "title": "MONEY TALK",
@@ -208,11 +216,11 @@
       "Jnr Spragga"
      ],
      "id": "ebC-XNp3fvo",
-     "pos": 3,
+     "pos": 4,
      "move": null,
      "new": false,
      "count": 1,
-     "peak": 3
+     "peak": 4
     },
     {
      "title": "kana kwayedza",
@@ -224,11 +232,11 @@
       "Lanko mutokonyo"
      ],
      "id": "BGLcUUef4lY",
-     "pos": 4,
+     "pos": 5,
      "move": null,
      "new": false,
      "count": 1,
-     "peak": 4
+     "peak": 5
     },
     {
      "title": "Cutter Connection",
@@ -241,11 +249,11 @@
       "Sane Wav"
      ],
      "id": "QkIMK3VEBgY",
-     "pos": 5,
+     "pos": 6,
      "move": null,
      "new": false,
      "count": 1,
-     "peak": 5
+     "peak": 6
     },
     {
      "title": "Musoro Unotema",
@@ -257,11 +265,11 @@
       "Holy Ten"
      ],
      "id": "bM_Cy5bxJz4",
-     "pos": 6,
+     "pos": 7,
      "move": null,
      "new": false,
      "count": 1,
-     "peak": 6
+     "peak": 7
     },
     {
      "title": "Wabhema Chamba",
@@ -273,24 +281,6 @@
       "Baba Harare"
      ],
      "id": "_RSEaKw_BPg",
-     "pos": 7,
-     "move": null,
-     "new": false,
-     "count": 1,
-     "peak": 7
-    },
-    {
-     "title": "Dzoka",
-     "artist": "MrCandy",
-     "url": "https://open.spotify.com/track/3wr29LIaLfoTkbAOOqSVbE",
-     "released": "2026-12-01",
-     "status": "ok",
-     "names": [
-      "Mr. Candy",
-      "Nutty O",
-      "Holy Ten"
-     ],
-     "id": "6hDX3P8aCWI",
      "pos": 8,
      "move": null,
      "new": false,
@@ -344,52 +334,80 @@
   "duZvI9vwzjM": [
    "Ndoudza Baba by Psalmist Lamondy Dube was released on 21 December 2026.",
    "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It has not appeared on the YouTube trending list since 1 January 2027."
-  ],
-  "ebC-XNp3fvo": [
-   "MONEY TALK by Jnr Spragga was released on 4 December 2026.",
-   "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It has not appeared on the YouTube trending list since 1 January 2027."
-  ],
-  "0OM3bbHfiEo": [
-   "Xigubu by ShakaMan YKTV was released on 2 October 2026.",
-   "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It has not appeared on the YouTube trending list since 1 January 2027."
-  ],
-  "BGLcUUef4lY": [
-   "kana kwayedza by Lanko Mutokonyo was released on 18 December 2026.",
-   "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It has not appeared on the YouTube trending list since 1 January 2027."
-  ],
-  "QkIMK3VEBgY": [
-   "Cutter Connection by Bling4 was released on 24 December 2026.",
-   "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It has not appeared on the YouTube trending list since 1 January 2027."
-  ],
-  "6hDX3P8aCWI": [
-   "Dzoka by MrCandy was released on 1 December 2026.",
-   "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It has not appeared on the YouTube trending list since 1 January 2027."
-  ],
-  "Nhg--i48lKk": [
-   "PANO by Sane Wav was released on 26 November 2026.",
-   "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It has not appeared on the YouTube trending list since 1 January 2027."
+   "It entered the YouTube trending list at number 9 on 1 January 2027.",
+   "Its highest position there is number 9, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 9.",
+   "Total Spotify plays: 14,210."
   ],
   "bM_Cy5bxJz4": [
    "Musoro Unotema by Holy Ten was released on 9 December 2026.",
    "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It has not appeared on the YouTube trending list since 1 January 2027."
+   "It entered the YouTube trending list at number 7 on 1 January 2027.",
+   "Its highest position there is number 7, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 7.",
+   "Total Spotify plays: 125,181."
+  ],
+  "kSoVrwuu5ic": [
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 1 on 1 January 2027.",
+   "Its highest position there is number 1, first reached on 1 January 2027. Days on it: 1. Days at number 1: 1.",
+   "Latest position: number 1."
   ],
   "_RSEaKw_BPg": [
    "Wabhema Chamba by Baba Harare was released on 27 November 2026.",
    "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It has not appeared on the YouTube trending list since 1 January 2027."
+   "It entered the YouTube trending list at number 8 on 1 January 2027.",
+   "Its highest position there is number 8, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 8.",
+   "Total Spotify plays: 139,916."
+  ],
+  "QkIMK3VEBgY": [
+   "Cutter Connection by Bling4 was released on 24 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 6 on 1 January 2027.",
+   "Its highest position there is number 6, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 6.",
+   "Total Spotify plays: 9,222."
   ],
   "v5CnpQHAmew": [
    "Tarambana by Atenda Chinx was released on 7 December 2026.",
    "It has not appeared on the Spotify daily chart since 1 January 2027.",
-   "It has not appeared on the YouTube trending list since 1 January 2027."
+   "It entered the YouTube trending list at number 2 on 1 January 2027.",
+   "Its highest position there is number 2, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 2.",
+   "Total Spotify plays: 241,272."
+  ],
+  "0OM3bbHfiEo": [
+   "Xigubu by ShakaMan YKTV was released on 2 October 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 10 on 1 January 2027.",
+   "Its highest position there is number 10, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 10.",
+   "Total Spotify plays: 4,045,742."
+  ],
+  "ebC-XNp3fvo": [
+   "MONEY TALK by Jnr Spragga was released on 4 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 4 on 1 January 2027.",
+   "Its highest position there is number 4, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 4.",
+   "Total Spotify plays: 193,014."
+  ],
+  "Nhg--i48lKk": [
+   "PANO by Sane Wav was released on 26 November 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 3 on 1 January 2027.",
+   "Its highest position there is number 3, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 3.",
+   "Total Spotify plays: 687,380."
+  ],
+  "BGLcUUef4lY": [
+   "kana kwayedza by Lanko Mutokonyo was released on 18 December 2026.",
+   "It has not appeared on the Spotify daily chart since 1 January 2027.",
+   "It entered the YouTube trending list at number 5 on 1 January 2027.",
+   "Its highest position there is number 5, first reached on 1 January 2027. Days on it: 1.",
+   "Latest position: number 5.",
+   "Total Spotify plays: 22,307."
   ]
  }
 }
