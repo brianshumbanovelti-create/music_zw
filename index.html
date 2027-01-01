@@ -32,6 +32,10 @@ dialog small{color:var(--soft)}
 dialog p{margin:10px 0}
 dialog footer{display:flex;justify-content:space-between;align-items:center}
 @media (min-width:760px){.t div{max-width:420px}}
+#form label{display:block;margin:8px 0;color:var(--soft)}
+#form input:not([type=checkbox]){display:block;width:100%;font:inherit;font-size:16px;padding:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+#form{margin-bottom:12px}
+#msg{color:var(--soft);font-size:10px}
 a{color:var(--link);text-decoration:none}
 .soft{color:var(--soft)}.up{color:var(--up)}.down{color:var(--down)}
 footer{color:var(--soft);font-size:10px;margin-top:16px}
@@ -40,11 +44,17 @@ footer{color:var(--soft);font-size:10px;margin-top:16px}
 <body>
 <header><h1>music_zw tracker</h1>
 <nav id="source"><button data-v="youtube" aria-pressed="false">YouTube</button><button data-v="spotify" aria-pressed="true">Spotify</button></nav></header>
-<nav class="period" id="period"><button data-v="daily" aria-pressed="true">Daily</button><button data-v="weekly" aria-pressed="false">Weekly</button></nav>
+<nav class="period" id="period"><button data-v="daily" aria-pressed="true">Daily</button><button data-v="weekly" aria-pressed="false">Weekly</button><button id="export">Export</button></nav>
 <p id="label">Loading</p>
+<p id="msg" role="status"></p>
 <div class="wrap"><table id="chart"></table></div>
 <footer id="foot"></footer>
-<dialog id="about"><h2></h2><small></small><div></div><footer><a target="_blank" rel="noopener">Open in Spotify</a><form method="dialog"><button>Close</button></form></footer></dialog>
+<dialog id="about"><h2></h2><small></small><div></div>
+<section id="form" hidden><label>Artist<input id="fa"></label><label>Title<input id="ft"></label>
+<button type="button" id="swap">Swap artist and title</button>
+<label class="check"><input type="checkbox" id="fh"> Not Zim: remove this artist</label>
+<button type="button" id="save">Save edit</button></section>
+<footer><a target="_blank" rel="noopener">Open in Spotify</a><span><button type="button" id="edit">Edit</button> <button type="button" id="close">Close</button></span></footer></dialog>
 <script>
 const n=v=>v==null?'–':v.toLocaleString('en-GB');
 const signed=v=>v==null?'–':(v>0?'+':'')+n(v);
@@ -70,9 +80,11 @@ function open_(s){
   d.querySelector('h2').textContent=s.title;
   d.querySelector('small').textContent=s.artist;
   const body=d.querySelector('div');
-  body.replaceChildren(...((chart.stories||{})[s.id]||['No history yet.']).map(x=>{const p=document.createElement('p');p.textContent=x;return p}));
+  current=s;el('fa').value=s.artist;el('ft').value=s.title;el('fh').checked=false;el('form').hidden=true;
+  const found=(chart.stories||{})[s.id]?.[pick.source];
+  body.replaceChildren(...(found||['No history yet.']).map(x=>{const p=document.createElement('p');p.textContent=x;return p}));
   const a=d.querySelector('a');
-  a.hidden=!(s.url&&s.status==='ok');a.href=s.url||'#';
+  a.hidden=!(pick.source==='spotify'&&s.url&&s.status==='ok');a.href=s.url||'#';
   d.showModal();
 }
 function draw(){
@@ -85,25 +97,114 @@ function draw(){
     ['Pos','P+','Artist and title',weekly?'Wks':'Days','Pk',...(sp?['Streams','Streams+','Total']:[])]
       .forEach(x=>add(h,x,x==='Artist and title'?'t':'','th'));
   }
-  view.rows.forEach(s=>{
+  const list=edited(view.rows);
+  list.forEach(s=>{
     const tr=t.insertRow(),m=s.move;
     add(tr,s.pos??'–');
-    add(tr,!s.pos?s.note:s.new?'NEW':m==null?'–':m===0?'=':signed(m),s.new?'up':tone(m));
+    const fresh=s.new||(!s.pos&&list.some(r=>r.pos));
+    add(tr,fresh?'NEW':m==null?'–':m===0?'=':signed(m),fresh?'up':tone(m));
     title(tr,s);
     add(tr,s.count??'–');add(tr,s.peak??'–');
-    if(sp){add(tr,n(s.streams));add(tr,signed(s.change),tone(s.change));add(tr,n(s.total))}
+    if(sp){add(tr,s.note||n(s.streams));add(tr,signed(s.change),tone(s.change));add(tr,n(s.total))}
   });
   const how=sp?'Streams: worldwide Spotify plays gained in the '+(weekly?'week':'day')+', for songs trending on YouTube in Zimbabwe.'
     :weekly?'Ranked by average daily playlist position over the week.':'Order of the Trending 20 Zimbabwe playlist.';
   document.getElementById('foot').textContent=how+' Updated '+chart.updated+' Harare. Unofficial hobby project.';
 }
 document.querySelectorAll('nav').forEach(nav=>nav.onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
+  const b=e.target.closest('button');if(!b?.dataset.v)return;
   pick[nav.id]=b.dataset.v;
-  nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  nav.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   if(chart)draw();
 });
-fetch('data/chart.json?'+Date.now()).then(r=>r.json()).then(c=>{chart=c;draw()})
+const API='https://api.github.com/repos/brianshumbanovelti-create/music_zw/contents/';
+const blank=()=>({songs:{},hidden:[]});
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},
+  set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let saved=blank(),pending={...blank(),...JSON.parse(store.get('pending')||'{}')};
+const merged=()=>({songs:{...saved.songs,...pending.songs},hidden:[...new Set([...saved.hidden,...pending.hidden])]});
+const say=t=>document.getElementById('msg').textContent=t;
+const count=()=>Object.keys(pending.songs).length+pending.hidden.length;
+const badge=()=>document.getElementById('export').textContent=count()?'Export ('+count()+')':'Export';
+function isHidden(artist,list){
+  const a=artist.toLowerCase();
+  return list.some(h=>{const e=h.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    return new RegExp('(^|[^a-z0-9_])'+e+'($|[^a-z0-9_])').test(a)});
+}
+function edited(rows){
+  const e=merged();let pos=0;
+  return rows.map(r=>({...r,...e.songs[r.id]})).filter(r=>!isHidden(r.artist,e.hidden))
+    .map(r=>r.pos?{...r,pos:++pos}:r);
+}
+let current;
+const el=id=>document.getElementById(id);
+el('close').onclick=()=>el('about').close();
+el('edit').onclick=()=>{el('form').hidden=!el('form').hidden};
+el('swap').onclick=()=>{const a=el('fa').value;el('fa').value=el('ft').value;el('ft').value=a};
+el('save').onclick=()=>{
+  const artist=el('fa').value.trim(),name=el('ft').value.trim();
+  if(!artist||!name)return;
+  if(artist!==current.artist||name!==current.title)pending.songs[current.id]={artist,title:name};
+  if(el('fh').checked)pending.hidden.push(artist);
+  store.set('pending',JSON.stringify(pending));
+  el('about').close();badge();draw();say('Edit kept on this phone. Tap Export to save it to GitHub.');
+};
+function toCSV(){
+  const rows=edited(chart[pick.source][pick.period].rows),sp=pick.source==='spotify';
+  const cell=v=>{let t=String(v??'');if(/^[=+@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+  const head=['Pos','Artist','Title','Days','Peak',...(sp?['Streams','Streams+','Total']:[])];
+  return [head,...rows.map(r=>[r.pos,r.artist,r.title,r.count,r.peak,...(sp?[r.streams,r.change,r.total]:[])])]
+    .map(r=>r.map(cell).join(',')).join('\n')+'\n';
+}
+function download(name,text){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;
+  document.body.append(a);a.click();a.remove();
+}
+const headers=()=>{const t=store.get('token');return {Accept:'application/vnd.github+json',...(t?{Authorization:'Bearer '+t}:{})}};
+async function read(path){
+  const r=await fetch(API+path,{headers:headers(),cache:'no-store'});
+  if(r.status===404)return null;
+  if(!r.ok)throw r.status;
+  const j=await r.json();
+  return {sha:j.sha,text:new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0)))};
+}
+async function write(path,text,sha){
+  const bytes=new TextEncoder().encode(text);
+  const r=await fetch(API+path,{method:'PUT',headers:headers(),
+    body:JSON.stringify({message:'Export from page: '+path,content:btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')),sha})});
+  if(!r.ok)throw r.status;
+}
+el('export').onclick=async()=>{
+  if(!chart)return;
+  const now=new Date(),two=x=>String(x).padStart(2,'0');
+  const name=`music_zw_${pick.source}_${pick.period}_${now.getFullYear()}-${two(now.getMonth()+1)}-${two(now.getDate())}.csv`;
+  const csv=toCSV();
+  download(name,csv);
+  if(!store.get('token')){
+    const t=prompt('Paste your GitHub token to also save to GitHub (kept on this phone only)');
+    if(!t){say('Downloaded. Not saved to GitHub.');return}
+    store.set('token',t.trim());
+  }
+  say('Saving to GitHub...');
+  try{
+    const old=await read('data/edits.json');
+    if(old)saved={...blank(),...JSON.parse(old.text)};
+    const all=merged();
+    await write('data/edits.json',JSON.stringify(all,null,1),old?.sha);
+    const prior=await read('exports/'+name);
+    await write('exports/'+name,csv,prior?.sha);
+    saved=all;pending=blank();store.set('pending',null);badge();
+    say('Saved to GitHub and downloaded: '+name);
+  }catch(code){
+    if(code===401||code===403)store.set('token',null);
+    say('Downloaded, but GitHub did not save ('+code+'). Your edits are still on this phone.');
+  }
+};
+Promise.all([
+  fetch('data/chart.json?'+Date.now()).then(r=>r.json()),
+  read('data/edits.json').then(f=>f&&(saved={...blank(),...JSON.parse(f.text)})).catch(()=>{})
+]).then(([c])=>{chart=c;badge();draw()})
   .catch(()=>{document.getElementById('label').textContent='No chart yet. Run the workflow first.'});
 </script>
 </body>
