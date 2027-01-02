@@ -2,7 +2,6 @@
  "playlist": [
   "kSoVrwuu5ic",
   "v5CnpQHAmew",
-  "Nhg--i48lKk",
   "ebC-XNp3fvo",
   "BGLcUUef4lY",
   "QkIMK3VEBgY",
@@ -17,9 +16,10 @@
   "-kHHldT6VLI",
   "GiQ8O2nYdZs",
   "d_QeukUac2U",
-  "ZdXW4As9dko",
   "R-3BNMePK3Y",
-  "8xB0Qh3YDIc"
+  "ZdXW4As9dko",
+  "8xB0Qh3YDIc",
+  "z3Jk9wSO_Nw"
  ],
  "songs": {
   "v5CnpQHAmew": {
@@ -245,6 +245,19 @@
    "released": "",
    "status": "not_found",
    "uploaded": "2026-12-20"
+  },
+  "z3Jk9wSO_Nw": {
+   "title": "Toita Inoita",
+   "artist": "imvi",
+   "url": "https://open.spotify.com/track/7izh0kgKNEbEv3BJHwYPLh",
+   "released": "2026-12-26",
+   "status": "ok",
+   "names": [
+    "imvi",
+    "Bagga",
+    "Tocky Vibes"
+   ],
+   "uploaded": "2026-12-25"
   }
  },
  "excluded": {}
