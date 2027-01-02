@@ -1,5 +1,5 @@
 {
- "updated": "2 January 2027, 11:18",
+ "updated": "2 January 2027, 13:30",
  "spotify": {
   "daily": {
    "label": "2 January 2027",
@@ -22,7 +22,7 @@
      "new": false,
      "count": 1,
      "peak": 1,
-     "streams": 24740,
+     "streams": 20755,
      "change": null,
      "total": 253046
     },
@@ -42,7 +42,7 @@
      "new": false,
      "count": 1,
      "peak": 2,
-     "streams": 23583,
+     "streams": 19783,
      "change": null,
      "total": 204237
     },
@@ -62,7 +62,7 @@
      "new": false,
      "count": 1,
      "peak": 3,
-     "streams": 10120,
+     "streams": 8489,
      "change": null,
      "total": 144732
     },
@@ -83,7 +83,7 @@
      "new": false,
      "count": 1,
      "peak": 4,
-     "streams": 8498,
+     "streams": 7129,
      "change": null,
      "total": 65158
     },
@@ -103,7 +103,7 @@
      "new": false,
      "count": 1,
      "peak": 5,
-     "streams": 6121,
+     "streams": 5135,
      "change": null,
      "total": 128094
     },
@@ -123,7 +123,7 @@
      "new": false,
      "count": 1,
      "peak": 6,
-     "streams": 5684,
+     "streams": 4768,
      "change": null,
      "total": 25012
     },
@@ -143,7 +143,7 @@
      "new": false,
      "count": 1,
      "peak": 7,
-     "streams": 4850,
+     "streams": 4068,
      "change": null,
      "total": 16518
     },
@@ -165,7 +165,7 @@
      "new": false,
      "count": 1,
      "peak": 8,
-     "streams": 4524,
+     "streams": 3795,
      "change": null,
      "total": 14991
     },
@@ -186,7 +186,7 @@
      "new": false,
      "count": 1,
      "peak": 9,
-     "streams": 3101,
+     "streams": 2602,
      "change": null,
      "total": 10698
     },
@@ -206,7 +206,7 @@
      "new": false,
      "count": 1,
      "peak": 10,
-     "streams": 3083,
+     "streams": 2586,
      "change": null,
      "total": 62284
     },
@@ -227,7 +227,7 @@
      "new": false,
      "count": 1,
      "peak": 11,
-     "streams": 2719,
+     "streams": 2281,
      "change": null,
      "total": 45910
     },
@@ -249,7 +249,7 @@
      "new": false,
      "count": 1,
      "peak": 12,
-     "streams": 1492,
+     "streams": 1252,
      "change": null,
      "total": 28141
     },
@@ -269,7 +269,7 @@
      "new": false,
      "count": 1,
      "peak": 13,
-     "streams": 1448,
+     "streams": 1215,
      "change": null,
      "total": 17903
     },
@@ -384,23 +384,6 @@
      "peak": 2
     },
     {
-     "title": "MONEY TALK",
-     "artist": "Jnr Spragga",
-     "url": "https://open.spotify.com/track/0xjnT0XFmonhQlDLX9usl0",
-     "released": "2026-12-04",
-     "status": "ok",
-     "names": [
-      "Jnr Spragga"
-     ],
-     "uploaded": "2026-12-04",
-     "id": "ebC-XNp3fvo",
-     "pos": 3,
-     "move": 1,
-     "new": false,
-     "count": 2,
-     "peak": 3
-    },
-    {
      "title": "Kana Kwayedza",
      "artist": "Lanko Mutokonyo",
      "url": "https://open.spotify.com/track/3hl9u1qiPZj8lXm7gbXSsE",
@@ -411,8 +394,25 @@
      ],
      "uploaded": "2026-12-21",
      "id": "BGLcUUef4lY",
+     "pos": 3,
+     "move": 2,
+     "new": false,
+     "count": 2,
+     "peak": 3
+    },
+    {
+     "title": "MONEY TALK",
+     "artist": "Jnr Spragga",
+     "url": "https://open.spotify.com/track/0xjnT0XFmonhQlDLX9usl0",
+     "released": "2026-12-04",
+     "status": "ok",
+     "names": [
+      "Jnr Spragga"
+     ],
+     "uploaded": "2026-12-04",
+     "id": "ebC-XNp3fvo",
      "pos": 4,
-     "move": 1,
+     "move": 0,
      "new": false,
      "count": 2,
      "peak": 4
@@ -578,20 +578,6 @@
      "peak": 13
     },
     {
-     "title": "BABA KANA TANAMATA | Munyaradze Vanochema",
-     "artist": "Cima Melodies",
-     "url": "",
-     "released": "",
-     "status": "not_found",
-     "uploaded": "2026-11-30",
-     "id": "d_QeukUac2U",
-     "pos": 14,
-     "move": 1,
-     "new": false,
-     "count": 2,
-     "peak": 14
-    },
-    {
      "title": "Brugwa Rafunga Bhande",
      "artist": "Denzel",
      "url": "https://open.spotify.com/track/77aRjuVAvZImUsbRtUG1HC",
@@ -602,8 +588,22 @@
      ],
      "uploaded": "2026-12-14",
      "id": "R-3BNMePK3Y",
+     "pos": 14,
+     "move": 3,
+     "new": false,
+     "count": 2,
+     "peak": 14
+    },
+    {
+     "title": "BABA KANA TANAMATA | Munyaradze Vanochema",
+     "artist": "Cima Melodies",
+     "url": "",
+     "released": "",
+     "status": "not_found",
+     "uploaded": "2026-11-30",
+     "id": "d_QeukUac2U",
      "pos": 15,
-     "move": 2,
+     "move": 0,
      "new": false,
      "count": 2,
      "peak": 15
@@ -664,6 +664,113 @@
   }
  },
  "stories": {
+  "ebC-XNp3fvo": {
+   "spotify": [
+    "Released on Spotify on 4 December 2026.",
+    "It entered the Spotify daily chart at number 2 on 2 January 2027.",
+    "Its highest position there is number 2, first reached on 2 January 2027. Days on it: 1.",
+    "Latest position: number 2.",
+    "Spotify plays gained since 1 January 2027: 11,223.",
+    "Total Spotify plays: 204,237."
+   ],
+   "youtube": [
+    "Uploaded to YouTube on 4 December 2026.",
+    "It entered the YouTube trending list at number 4 on 1 January 2027.",
+    "Its highest position there is number 4, first reached on 1 January 2027. Days on it: 2.",
+    "Latest position: number 4."
+   ]
+  },
+  "QkIMK3VEBgY": {
+   "spotify": [
+    "Released on Spotify on 24 December 2026.",
+    "It entered the Spotify daily chart at number 9 on 2 January 2027.",
+    "Its highest position there is number 9, first reached on 2 January 2027. Days on it: 1.",
+    "Latest position: number 9.",
+    "Spotify plays gained since 1 January 2027: 1,476.",
+    "Total Spotify plays: 10,698."
+   ],
+   "youtube": [
+    "Uploaded to YouTube on 24 December 2026.",
+    "It entered the YouTube trending list at number 6 on 1 January 2027.",
+    "Its highest position there is number 5, first reached on 2 January 2027. Days on it: 2.",
+    "Latest position: number 5."
+   ]
+  },
+  "v5CnpQHAmew": {
+   "spotify": [
+    "Released on Spotify on 7 December 2026.",
+    "It entered the Spotify daily chart at number 1 on 2 January 2027.",
+    "Its highest position there is number 1, first reached on 2 January 2027. Days on it: 1. Days at number 1: 1.",
+    "Latest position: number 1.",
+    "Spotify plays gained since 1 January 2027: 11,774.",
+    "Total Spotify plays: 253,046."
+   ],
+   "youtube": [
+    "Uploaded to YouTube on 7 December 2026.",
+    "It entered the YouTube trending list at number 2 on 1 January 2027.",
+    "Its highest position there is number 2, first reached on 1 January 2027. Days on it: 2.",
+    "Latest position: number 2."
+   ]
+  },
+  "BGLcUUef4lY": {
+   "spotify": [
+    "Released on Spotify on 18 December 2026.",
+    "It entered the Spotify daily chart at number 6 on 2 January 2027.",
+    "Its highest position there is number 6, first reached on 2 January 2027. Days on it: 1.",
+    "Latest position: number 6.",
+    "Spotify plays gained since 1 January 2027: 2,705.",
+    "Total Spotify plays: 25,012."
+   ],
+   "youtube": [
+    "Uploaded to YouTube on 21 December 2026.",
+    "It entered the YouTube trending list at number 5 on 1 January 2027.",
+    "Its highest position there is number 3, first reached on 2 January 2027. Days on it: 2.",
+    "Latest position: number 3."
+   ]
+  },
+  "R-3BNMePK3Y": {
+   "spotify": [
+    "Released on Spotify on 14 December 2026.",
+    "It entered the Spotify daily chart at number 13 on 2 January 2027.",
+    "Its highest position there is number 13, first reached on 2 January 2027. Days on it: 1.",
+    "Latest position: number 13.",
+    "Spotify plays gained since 1 January 2027: 689.",
+    "Total Spotify plays: 17,903."
+   ],
+   "youtube": [
+    "Uploaded to YouTube on 14 December 2026.",
+    "It entered the YouTube trending list at number 17 on 1 January 2027.",
+    "Its highest position there is number 14, first reached on 2 January 2027. Days on it: 2.",
+    "Latest position: number 14."
+   ]
+  },
+  "kSoVrwuu5ic": {
+   "spotify": [
+    "It has not appeared on the Spotify daily chart since 1 January 2027."
+   ],
+   "youtube": [
+    "Uploaded to YouTube on 31 December 2026.",
+    "It entered the YouTube trending list at number 1 on 1 January 2027.",
+    "Its highest position there is number 1, first reached on 1 January 2027. Days on it: 2. Days at number 1: 2.",
+    "Latest position: number 1."
+   ]
+  },
+  "6hDX3P8aCWI": {
+   "spotify": [
+    "Released on Spotify on 1 December 2026.",
+    "It entered the Spotify daily chart at number 12 on 2 January 2027.",
+    "Its highest position there is number 12, first reached on 2 January 2027. Days on it: 1.",
+    "Latest position: number 12.",
+    "Spotify plays gained since 1 January 2027: 710.",
+    "Total Spotify plays: 28,141."
+   ],
+   "youtube": [
+    "Uploaded to YouTube on 1 December 2026.",
+    "It entered the YouTube trending list at number 10 on 1 January 2027.",
+    "Its highest position there is number 9, first reached on 2 January 2027. Days on it: 2.",
+    "Latest position: number 9."
+   ]
+  },
   "8xB0Qh3YDIc": {
    "spotify": [
     "It has not appeared on the Spotify daily chart since 1 January 2027."
@@ -689,124 +796,6 @@
     "Latest position: number 18."
    ]
   },
-  "xrSWaIdEFC8": {
-   "spotify": [
-    "Released on Spotify on 4 December 2026.",
-    "It entered the Spotify daily chart at number 11 on 2 January 2027.",
-    "Its highest position there is number 11, first reached on 2 January 2027. Days on it: 1.",
-    "Latest position: number 11.",
-    "Spotify plays gained since 1 January 2027: 1,294.",
-    "Total Spotify plays: 45,910."
-   ],
-   "youtube": [
-    "Uploaded to YouTube on 4 December 2026.",
-    "It entered the YouTube trending list at number 13 on 1 January 2027.",
-    "Its highest position there is number 12, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 12."
-   ]
-  },
-  "d_QeukUac2U": {
-   "spotify": [
-    "It has not appeared on the Spotify daily chart since 1 January 2027."
-   ],
-   "youtube": [
-    "Uploaded to YouTube on 30 November 2026.",
-    "It entered the YouTube trending list at number 15 on 1 January 2027.",
-    "Its highest position there is number 14, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 14."
-   ]
-  },
-  "v5CnpQHAmew": {
-   "spotify": [
-    "Released on Spotify on 7 December 2026.",
-    "It entered the Spotify daily chart at number 1 on 2 January 2027.",
-    "Its highest position there is number 1, first reached on 2 January 2027. Days on it: 1. Days at number 1: 1.",
-    "Latest position: number 1.",
-    "Spotify plays gained since 1 January 2027: 11,774.",
-    "Total Spotify plays: 253,046."
-   ],
-   "youtube": [
-    "Uploaded to YouTube on 7 December 2026.",
-    "It entered the YouTube trending list at number 2 on 1 January 2027.",
-    "Its highest position there is number 2, first reached on 1 January 2027. Days on it: 2.",
-    "Latest position: number 2."
-   ]
-  },
-  "_RSEaKw_BPg": {
-   "spotify": [
-    "Released on Spotify on 27 November 2026.",
-    "It entered the Spotify daily chart at number 3 on 2 January 2027.",
-    "Its highest position there is number 3, first reached on 2 January 2027. Days on it: 1.",
-    "Latest position: number 3.",
-    "Spotify plays gained since 1 January 2027: 4,816.",
-    "Total Spotify plays: 144,732."
-   ],
-   "youtube": [
-    "Uploaded to YouTube on 27 November 2026.",
-    "It entered the YouTube trending list at number 8 on 1 January 2027.",
-    "Its highest position there is number 7, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 7."
-   ]
-  },
-  "ln51g7ZAGq0": {
-   "spotify": [
-    "Released on Spotify on 9 December 2026.",
-    "It entered the Spotify daily chart at number 4 on 2 January 2027.",
-    "Its highest position there is number 4, first reached on 2 January 2027. Days on it: 1.",
-    "Latest position: number 4.",
-    "Spotify plays gained since 1 January 2027: 4,044.",
-    "Total Spotify plays: 65,158."
-   ],
-   "youtube": [
-    "Uploaded to YouTube on 9 December 2026.",
-    "It entered the YouTube trending list at number 12 on 1 January 2027.",
-    "Its highest position there is number 11, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 11."
-   ]
-  },
-  "TGP-iy1_khA": {
-   "spotify": [
-    "Released on Spotify on 18 December 2026.",
-    "It entered the Spotify daily chart at number 8 on 2 January 2027.",
-    "Its highest position there is number 8, first reached on 2 January 2027. Days on it: 1.",
-    "Latest position: number 8.",
-    "Spotify plays gained since 1 January 2027: 2,153.",
-    "Total Spotify plays: 14,991."
-   ],
-   "youtube": [
-    "Uploaded to YouTube on 18 December 2026.",
-    "It entered the YouTube trending list at number 11 on 1 January 2027.",
-    "Its highest position there is number 10, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 10."
-   ]
-  },
-  "ZdXW4As9dko": {
-   "spotify": [
-    "It has not appeared on the Spotify daily chart since 1 January 2027."
-   ],
-   "youtube": [
-    "Uploaded to YouTube on 28 November 2026.",
-    "It entered the YouTube trending list at number 16 on 1 January 2027.",
-    "Its highest position there is number 16, first reached on 1 January 2027. Days on it: 2.",
-    "Latest position: number 16."
-   ]
-  },
-  "-kHHldT6VLI": {
-   "spotify": [
-    "Released on Spotify on 1 December 2026.",
-    "It entered the Spotify daily chart at number 10 on 2 January 2027.",
-    "Its highest position there is number 10, first reached on 2 January 2027. Days on it: 1.",
-    "Latest position: number 10.",
-    "Spotify plays gained since 1 January 2027: 1,467.",
-    "Total Spotify plays: 62,284."
-   ],
-   "youtube": [
-    "Uploaded to YouTube on 1 December 2026.",
-    "It entered the YouTube trending list at number 14 on 1 January 2027.",
-    "Its highest position there is number 13, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 13."
-   ]
-  },
   "bM_Cy5bxJz4": {
    "spotify": [
     "Released on Spotify on 9 December 2026.",
@@ -821,6 +810,22 @@
     "It entered the YouTube trending list at number 7 on 1 January 2027.",
     "Its highest position there is number 6, first reached on 2 January 2027. Days on it: 2.",
     "Latest position: number 6."
+   ]
+  },
+  "xrSWaIdEFC8": {
+   "spotify": [
+    "Released on Spotify on 4 December 2026.",
+    "It entered the Spotify daily chart at number 11 on 2 January 2027.",
+    "Its highest position there is number 11, first reached on 2 January 2027. Days on it: 1.",
+    "Latest position: number 11.",
+    "Spotify plays gained since 1 January 2027: 1,294.",
+    "Total Spotify plays: 45,910."
+   ],
+   "youtube": [
+    "Uploaded to YouTube on 4 December 2026.",
+    "It entered the YouTube trending list at number 13 on 1 January 2027.",
+    "Its highest position there is number 12, first reached on 2 January 2027. Days on it: 2.",
+    "Latest position: number 12."
    ]
   },
   "duZvI9vwzjM": {
@@ -839,95 +844,90 @@
     "Latest position: number 8."
    ]
   },
-  "6hDX3P8aCWI": {
+  "-kHHldT6VLI": {
    "spotify": [
     "Released on Spotify on 1 December 2026.",
-    "It entered the Spotify daily chart at number 12 on 2 January 2027.",
-    "Its highest position there is number 12, first reached on 2 January 2027. Days on it: 1.",
-    "Latest position: number 12.",
-    "Spotify plays gained since 1 January 2027: 710.",
-    "Total Spotify plays: 28,141."
+    "It entered the Spotify daily chart at number 10 on 2 January 2027.",
+    "Its highest position there is number 10, first reached on 2 January 2027. Days on it: 1.",
+    "Latest position: number 10.",
+    "Spotify plays gained since 1 January 2027: 1,467.",
+    "Total Spotify plays: 62,284."
    ],
    "youtube": [
     "Uploaded to YouTube on 1 December 2026.",
-    "It entered the YouTube trending list at number 10 on 1 January 2027.",
-    "Its highest position there is number 9, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 9."
+    "It entered the YouTube trending list at number 14 on 1 January 2027.",
+    "Its highest position there is number 13, first reached on 2 January 2027. Days on it: 2.",
+    "Latest position: number 13."
    ]
   },
-  "kSoVrwuu5ic": {
+  "d_QeukUac2U": {
    "spotify": [
     "It has not appeared on the Spotify daily chart since 1 January 2027."
    ],
    "youtube": [
-    "Uploaded to YouTube on 31 December 2026.",
-    "It entered the YouTube trending list at number 1 on 1 January 2027.",
-    "Its highest position there is number 1, first reached on 1 January 2027. Days on it: 2. Days at number 1: 2.",
-    "Latest position: number 1."
+    "Uploaded to YouTube on 30 November 2026.",
+    "It entered the YouTube trending list at number 15 on 1 January 2027.",
+    "Its highest position there is number 15, first reached on 1 January 2027. Days on it: 2.",
+    "Latest position: number 15."
    ]
   },
-  "QkIMK3VEBgY": {
+  "ZdXW4As9dko": {
    "spotify": [
-    "Released on Spotify on 24 December 2026.",
-    "It entered the Spotify daily chart at number 9 on 2 January 2027.",
-    "Its highest position there is number 9, first reached on 2 January 2027. Days on it: 1.",
-    "Latest position: number 9.",
-    "Spotify plays gained since 1 January 2027: 1,476.",
-    "Total Spotify plays: 10,698."
+    "It has not appeared on the Spotify daily chart since 1 January 2027."
    ],
    "youtube": [
-    "Uploaded to YouTube on 24 December 2026.",
-    "It entered the YouTube trending list at number 6 on 1 January 2027.",
-    "Its highest position there is number 5, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 5."
+    "Uploaded to YouTube on 28 November 2026.",
+    "It entered the YouTube trending list at number 16 on 1 January 2027.",
+    "Its highest position there is number 16, first reached on 1 January 2027. Days on it: 2.",
+    "Latest position: number 16."
    ]
   },
-  "BGLcUUef4lY": {
+  "TGP-iy1_khA": {
    "spotify": [
     "Released on Spotify on 18 December 2026.",
-    "It entered the Spotify daily chart at number 6 on 2 January 2027.",
-    "Its highest position there is number 6, first reached on 2 January 2027. Days on it: 1.",
-    "Latest position: number 6.",
-    "Spotify plays gained since 1 January 2027: 2,705.",
-    "Total Spotify plays: 25,012."
+    "It entered the Spotify daily chart at number 8 on 2 January 2027.",
+    "Its highest position there is number 8, first reached on 2 January 2027. Days on it: 1.",
+    "Latest position: number 8.",
+    "Spotify plays gained since 1 January 2027: 2,153.",
+    "Total Spotify plays: 14,991."
    ],
    "youtube": [
-    "Uploaded to YouTube on 21 December 2026.",
-    "It entered the YouTube trending list at number 5 on 1 January 2027.",
-    "Its highest position there is number 4, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 4."
+    "Uploaded to YouTube on 18 December 2026.",
+    "It entered the YouTube trending list at number 11 on 1 January 2027.",
+    "Its highest position there is number 10, first reached on 2 January 2027. Days on it: 2.",
+    "Latest position: number 10."
    ]
   },
-  "ebC-XNp3fvo": {
+  "ln51g7ZAGq0": {
    "spotify": [
-    "Released on Spotify on 4 December 2026.",
-    "It entered the Spotify daily chart at number 2 on 2 January 2027.",
-    "Its highest position there is number 2, first reached on 2 January 2027. Days on it: 1.",
-    "Latest position: number 2.",
-    "Spotify plays gained since 1 January 2027: 11,223.",
-    "Total Spotify plays: 204,237."
+    "Released on Spotify on 9 December 2026.",
+    "It entered the Spotify daily chart at number 4 on 2 January 2027.",
+    "Its highest position there is number 4, first reached on 2 January 2027. Days on it: 1.",
+    "Latest position: number 4.",
+    "Spotify plays gained since 1 January 2027: 4,044.",
+    "Total Spotify plays: 65,158."
    ],
    "youtube": [
-    "Uploaded to YouTube on 4 December 2026.",
-    "It entered the YouTube trending list at number 4 on 1 January 2027.",
-    "Its highest position there is number 3, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 3."
+    "Uploaded to YouTube on 9 December 2026.",
+    "It entered the YouTube trending list at number 12 on 1 January 2027.",
+    "Its highest position there is number 11, first reached on 2 January 2027. Days on it: 2.",
+    "Latest position: number 11."
    ]
   },
-  "R-3BNMePK3Y": {
+  "_RSEaKw_BPg": {
    "spotify": [
-    "Released on Spotify on 14 December 2026.",
-    "It entered the Spotify daily chart at number 13 on 2 January 2027.",
-    "Its highest position there is number 13, first reached on 2 January 2027. Days on it: 1.",
-    "Latest position: number 13.",
-    "Spotify plays gained since 1 January 2027: 689.",
-    "Total Spotify plays: 17,903."
+    "Released on Spotify on 27 November 2026.",
+    "It entered the Spotify daily chart at number 3 on 2 January 2027.",
+    "Its highest position there is number 3, first reached on 2 January 2027. Days on it: 1.",
+    "Latest position: number 3.",
+    "Spotify plays gained since 1 January 2027: 4,816.",
+    "Total Spotify plays: 144,732."
    ],
    "youtube": [
-    "Uploaded to YouTube on 14 December 2026.",
-    "It entered the YouTube trending list at number 17 on 1 January 2027.",
-    "Its highest position there is number 15, first reached on 2 January 2027. Days on it: 2.",
-    "Latest position: number 15."
+    "Uploaded to YouTube on 27 November 2026.",
+    "It entered the YouTube trending list at number 8 on 1 January 2027.",
+    "Its highest position there is number 7, first reached on 2 January 2027. Days on it: 2.",
+    "Latest position: number 7."
    ]
   }
  }
