@@ -8,13 +8,11 @@
   "bM_Cy5bxJz4",
   "_RSEaKw_BPg",
   "duZvI9vwzjM",
-  "0OM3bbHfiEo",
   "6hDX3P8aCWI",
   "TGP-iy1_khA",
   "ln51g7ZAGq0",
   "xrSWaIdEFC8",
   "-kHHldT6VLI",
-  "GiQ8O2nYdZs",
   "d_QeukUac2U",
   "R-3BNMePK3Y",
   "ZdXW4As9dko",
@@ -58,7 +56,7 @@
    "uploaded": "2026-12-04"
   },
   "BGLcUUef4lY": {
-   "title": "kana kwayedza",
+   "title": "Kana Kwayedza",
    "artist": "Lanko Mutokonyo",
    "url": "https://open.spotify.com/track/3hl9u1qiPZj8lXm7gbXSsE",
    "released": "2026-12-18",
@@ -221,7 +219,7 @@
   },
   "ZdXW4As9dko": {
    "title": "Siyai Madrugs",
-   "artist": "Hulengende   Tsvimbo Mutauro Album",
+   "artist": "Hulengende",
    "url": "",
    "released": "",
    "status": "not_found",
@@ -260,5 +258,8 @@
    "uploaded": "2026-12-25"
   }
  },
- "excluded": {}
+ "excluded": {
+  "0OM3bbHfiEo": "Xigubu",
+  "GiQ8O2nYdZs": "BETHII BETHII"
+ }
 }
